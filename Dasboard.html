@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT UNGARAN SARI GARMENTS KARANGJATI — Production Control Center (Release v1.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #eef4f9 0%, #f6faff 48%, #e9f1f8 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 213, 225, 0.72);
+      box-shadow: 0 8px 24px -10px rgba(12, 45, 87, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-watermark {
+      position: absolute;
+      right: -28px;
+      bottom: -28px;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.6; }
+    }
+    .live-dot { animation: livePulse 1.8s ease-in-out infinite; }
+    @keyframes bump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .counter-bump { animation: bump 0.22s ease-out; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel { animation: modalIn 0.2s ease-out forwards; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900 pb-10">
+
+  <div class="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 py-4 sm:py-5 flex flex-col gap-5">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="glass-card rounded-3xl px-4 sm:px-8 py-4 sm:py-5 border border-slate-200/80 flex flex-col gap-4">
+      <div class="flex flex-col items-center justify-center text-center">
+        <div class="flex items-center justify-center w-full max-w-full">
+          <svg viewBox="0 0 900 156" class="w-full h-auto max-h-[260px]" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PT Ungaran Sari Garments Karangjati - Busana Apparel Group">
+            <path d="M16 134 C50 104, 72 58, 90 14 C86 52, 68 94, 38 126 Z" fill="#0c2d57"/>
+            <path d="M92 12 C100 50, 78 94, 104 114 C118 123, 138 111, 146 98 C134 124, 108 134, 88 119 C66 102, 76 50, 92 12 Z" fill="#f5b727"/>
+            <text x="166" y="58" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900" letter-spacing="1.2" fill="#0c2d57">PT UNGARAN SARI GARMENTS</text>
+            <text x="166" y="106" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="900" letter-spacing="2.2" fill="#0c2d57">KARANGJATI</text>
+            <rect x="480" y="78" width="102" height="28" rx="14" fill="#0c2d57" fill-opacity="0.08"/>
+            <text x="531" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.6" fill="#0c2d57">EST. 1975</text>
+            <line x1="598" y1="80" x2="598" y2="104" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="614" y="98" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1.0" fill="#64748b">Busana Apparel Group</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-extrabold tracking-[0.12em] uppercase">
+            <span class="relative flex h-2 w-2">
+              <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Live Monitoring
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0c2d57]/5 border border-[#0c2d57]/15 text-[#0c2d57] text-[11px] font-extrabold tracking-[0.12em] uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            Sewing
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[#0c2d57] text-[11px] font-extrabold uppercase tracking-wider">
+            Release v1.0
+          </span>
+          <button id="btnSyncConfig" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-extrabold uppercase tracking-wider transition" title="Configure Cloud Sync">
+            <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+            <span id="syncStatusText">Offline (Local)</span>
+          </button>
+        </div>
+
+        <div class="inline-flex items-center justify-center p-1 rounded-full bg-slate-100/90 border border-slate-200 shadow-inner self-center">
+          <button type="button" data-mode="dashboard" class="mode-tab px-5 py-1.5 rounded-full text-xs font-extrabold transition">Main Dashboard</button>
+          <button type="button" data-mode="operator" class="mode-tab px-5 py-1.5 rounded-full text-xs font-bold transition">Line Leader / Admin Input</button>
+        </div>
+
+        <div class="flex flex-col items-center lg:items-end">
+          <div id="liveClock" class="text-2xl sm:text-3xl font-black tracking-tight text-slate-800 tabular-nums leading-none">00:00:00</div>
+          <div id="liveDate" class="text-[11px] font-bold tracking-[0.12em] text-slate-500 uppercase mt-1">SATURDAY, 19 DECEMBER 2026</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1: MAIN DASHBOARD ==================== -->
+    <main id="dashboardView" class="flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Date:</span>
+            <input id="activeDatePicker" type="date" class="text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer" />
+          </div>
+          <button id="btnJumpToday" type="button" class="px-3 py-1.5 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[10px] font-extrabold uppercase tracking-wider text-[#0c2d57] transition">Today</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Simulate Hour:</span>
+            <select id="simHourSelect" class="text-xs font-extrabold text-[#0c2d57] bg-transparent focus:outline-none cursor-pointer">
+              <option value="auto">Auto (Live)</option>
+              <option value="1">HR 1</option>
+              <option value="2">HR 2</option>
+              <option value="3">HR 3</option>
+              <option value="4">HR 4</option>
+              <option value="5">HR 5</option>
+              <option value="6">HR 6</option>
+              <option value="7">HR 7</option>
+              <option value="8">HR 8</option>
+            </select>
+          </div>
+
+          <div class="relative">
+            <button id="btnDashExport" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold bg-[#0c2d57] hover:bg-sky-900 text-white shadow-sm transition active:scale-95">
+              <span>Export</span>
+              <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="exportMenu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-xl p-2.5 z-40">
+              <div class="px-2 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Export Period</div>
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-2">
+                <button type="button" data-export-period="daily" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white transition">Daily</button>
+                <button type="button" data-export-period="weekly" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition">Weekly</button>
+                <button type="button" data-export-period="monthly" class="export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition">Monthly</button>
+              </div>
+              <div class="border-t border-slate-100 pt-1.5 flex flex-col gap-0.5">
+                <button id="btnExportPdf" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-rose-50 flex items-center gap-2.5 transition">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                  <span>Export as PDF (2 Pages)</span>
+                </button>
+                <button id="btnExportXlsChart" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-sky-50 flex items-center gap-2.5 transition">
+                  <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                  <span>Export Excel (.xlsx + Chart)</span>
+                </button>
+                <button id="btnExportCsv" type="button" class="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-emerald-50 flex items-center gap-2.5 transition">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Export as CSV (Raw Data)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kpi-watermark bg-sky-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Daily Plan</div>
+          <div id="kpiPlan" class="text-3xl sm:text-4xl font-black text-[#0c2d57] tabular-nums mt-2 leading-none">0</div>
+          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Total PCS Target</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kpi-watermark bg-emerald-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Actual Output</div>
+          <div id="kpiActual" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0</div>
+          <div id="kpiActualSub" class="text-[10px] font-bold text-slate-500 mt-1.5">PCS Produced (Cumulative)</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kpi-watermark bg-rose-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Production Gap</div>
+          <div id="kpiGap" class="text-3xl sm:text-4xl font-black text-rose-600 tabular-nums mt-2 leading-none">0</div>
+          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Remaining to Daily Plan</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+          <div class="kpi-watermark bg-indigo-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Achievement</div>
+          <div id="kpiAchievement" class="text-3xl sm:text-4xl font-black text-indigo-700 tabular-nums mt-2 leading-none">0%</div>
+          <div class="text-[10px] font-bold text-slate-500 mt-1.5">vs Daily Target</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 relative overflow-hidden col-span-2 lg:col-span-1">
+          <div class="kpi-watermark bg-amber-200"></div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Overall Efficiency</div>
+          <div id="kpiEfficiency" class="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums mt-2 leading-none">0%</div>
+          <div class="text-[10px] font-bold text-slate-500 mt-1.5">Weighted Avg (Std 70%)</div>
+        </div>
+      </section>
+
+      <!-- Active Lines Grid -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-black text-slate-800 uppercase tracking-wider">Line Performance</h2>
+          <span id="activeLinesBadge" class="px-3 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-[#0c2d57]">0 Active Lines</span>
+        </div>
+        <div id="linesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      </section>
+
+      <!-- Attention Panels -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase tracking-wider text-rose-700">Attention Required (Behind Target)</h3>
+            <span id="attCountBadge" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">0</span>
+          </div>
+          <div id="attentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase tracking-wider text-amber-700">Efficiency Watch (&lt; 70% Std)</h3>
+            <span id="effCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-black">0</span>
+          </div>
+          <div id="effAttentionContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- Hourly & All Lines Performance Charts -->
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Hourly Production (All Lines)</h3>
+              <p class="text-[11px] font-semibold text-slate-500">Output per slot vs exact combined Target/Hr</p>
+            </div>
+            <span id="hourlyActiveBadge" class="px-2.5 py-1 rounded-full bg-[#0c2d57]/10 text-[#0c2d57] text-[10px] font-extrabold uppercase">Active: HR 1</span>
+          </div>
+          <div id="hourlyBarChart" class="pt-4"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">All Lines Performance</h3>
+              <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold text-slate-500 mt-0.5">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> EFF &ge; 70%</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> EFF &lt; 70%</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded bg-slate-300"></span> Target</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+                <button type="button" data-dash-period="daily" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
+                <button type="button" data-dash-period="weekly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
+                <button type="button" data-dash-period="monthly" class="dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
+              </div>
+              <button id="btnOpenAllLinesPerf" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-sky-50 border border-slate-200 text-[10px] font-extrabold text-[#0c2d57] uppercase">Expand</button>
+            </div>
+          </div>
+          <div id="allLinesDashChart" class="pt-4"></div>
+        </div>
+      </section>
+
+      <!-- Efficiency Dashboard -->
+      <section class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-slate-800 uppercase tracking-wider">Efficiency Dashboard</h3>
+            <p id="effDashSubtitle" class="text-[11px] font-semibold text-slate-500">Weighted Average (Total Produced Mins &divide; Total Available Mins) &middot; Standard 70%</p>
+          </div>
+          <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 self-start sm:self-auto">
+            <button type="button" data-eff-period="daily" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Daily</button>
+            <button type="button" data-eff-period="weekly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Weekly</button>
+            <button type="button" data-eff-period="monthly" class="eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">Monthly</button>
+          </div>
+        </div>
+        <div id="effDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="effDashChart" class="pt-4"></div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: LINE LEADER / ADMIN INPUT ==================== -->
+    <section id="operatorView" class="hidden flex-col gap-5">
+      <div id="loginPanel" class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full mx-auto flex flex-col gap-4">
+        <div class="text-center">
+          <h2 class="text-xl font-black text-[#0c2d57]">Line Leader / Admin Login</h2>
+        </div>
+        <form id="loginForm" class="flex flex-col gap-3">
+          <input id="loginUsername" type="text" placeholder="Username (e.g. admin)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+          <input id="loginPin" type="password" maxlength="6" placeholder="PIN" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-key="1" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">1</button>
+            <button type="button" data-key="2" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">2</button>
+            <button type="button" data-key="3" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">3</button>
+            <button type="button" data-key="4" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">4</button>
+            <button type="button" data-key="5" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">5</button>
+            <button type="button" data-key="6" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">6</button>
+            <button type="button" data-key="7" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">7</button>
+            <button type="button" data-key="8" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">8</button>
+            <button type="button" data-key="9" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">9</button>
+            <button type="button" id="btnPinClear" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-extrabold text-xs text-rose-700">CLR</button>
+            <button type="button" data-key="0" class="pin-key py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-700">0</button>
+            <button type="submit" class="py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 font-extrabold text-xs text-white">ENTER</button>
+          </div>
+          <div id="loginError" class="text-xs font-bold text-rose-600 text-center min-h-[16px]"></div>
+        </form>
+      </div>
+
+      <div id="workspacePanel" class="hidden flex-col gap-5">
+        <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="sessionAvatar" class="w-10 h-10 rounded-full bg-[#0c2d57] text-white font-black text-sm flex items-center justify-center">IE</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="sessionUserName" class="text-sm font-black text-slate-800">Admin IE</span>
+                <span id="sessionRoleBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">ADMIN IE</span>
+              </div>
+              <div id="sessionLineText" class="text-[11px] font-semibold text-slate-500">Full Access</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnOpenAccounts" type="button" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Manage Accounts</button>
+            <button id="btnLogout" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-700">Logout</button>
+          </div>
+        </div>
+
+        <div id="adminLineBar" class="hidden glass-card rounded-2xl p-3 overflow-x-auto no-scrollbar">
+          <div id="adminLinePills" class="flex items-center gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 glass-card rounded-2xl p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 id="opLineTitle" class="text-2xl font-black text-slate-800">LINE 1</h3>
+                <p id="opLineMeta" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+              </div>
+              <span id="opStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-700">Complete</span>
+            </div>
+
+            <div class="flex items-baseline gap-2">
+              <span id="opActualCount" class="text-5xl font-black text-[#0c2d57] tabular-nums leading-none">0</span>
+              <span id="opTargetCount" class="text-base font-bold text-slate-400 tabular-nums">/ 0 PCS</span>
+            </div>
+
+            <div>
+              <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="opProgressBar" class="h-full rounded-full transition-all duration-300 bg-emerald-500" style="width:0%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-extrabold mt-1.5">
+                <span id="opGapText" class="text-slate-600 tabular-nums">Gap: 0 PCS</span>
+                <span id="opAchievedPct" class="text-[#0c2d57] tabular-nums">0%</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Target / Hr</div>
+                <div id="opTargetPerHour" class="text-lg font-black text-slate-800 tabular-nums">0</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center">
+                <div id="opPresentLabel" class="text-[10px] font-bold uppercase text-slate-400">Target (HR 1)</div>
+                <div id="opPresentTarget" class="text-lg font-black text-[#0c2d57] tabular-nums">0</div>
+              </div>
+              <div id="opVarianceBox" class="rounded-xl border p-2.5 text-center bg-emerald-50 border-emerald-200 text-emerald-700">
+                <div class="text-[10px] font-bold uppercase opacity-75">Variance</div>
+                <div id="opVarianceVal" class="text-lg font-black tabular-nums">0</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
+              <button type="button" data-delta="-5" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-5</button>
+              <button type="button" data-delta="-1" class="op-delta-btn py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-black text-sm">-1</button>
+              <button type="button" data-delta="1" class="op-delta-btn py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">+1</button>
+              <button type="button" data-delta="5" class="op-delta-btn py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-sm">+5</button>
+              <button type="button" data-delta="10" class="op-delta-btn py-3 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white font-black text-sm shadow-sm">+10</button>
+              <button type="button" data-delta="20" class="op-delta-btn py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-black text-sm shadow-sm">+20</button>
+              <button type="button" data-delta="25" class="op-delta-btn py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-sm">+25</button>
+              <button type="button" data-delta="30" class="op-delta-btn py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-sm shadow-sm">+30</button>
+              <button id="btnResetLine" type="button" class="col-span-3 sm:col-span-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs uppercase">Reset Output</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <form id="lineInfoForm" class="glass-card rounded-2xl p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Line Information</h4>
+                <button id="btnToggleEditLineInfo" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-[11px] font-extrabold uppercase">Edit Info</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Buyer</span><input id="editBuyer" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Style</span><input id="editStyle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="col-span-2 flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Line Leader</span><input id="editLeader" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">MP</span><input id="editMp" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">SMV</span><input id="editSmv" type="text" inputmode="decimal" placeholder="e.g. 14,5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Daily Target</span><input id="editTarget" type="number" min="1" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+                <label class="flex flex-col gap-0.5"><span class="text-[10px] font-bold text-slate-400">Work Hours (e.g. 8,5)</span><input id="editWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-2.5 py-1.5 rounded-lg border border-slate-200 font-bold" /></label>
+              </div>
+              <button id="btnSaveLineInfo" type="submit" class="hidden w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase">Save Changes</button>
+            </form>
+
+            <div class="glass-card rounded-2xl p-4 flex flex-col gap-2">
+              <h4 class="text-xs font-black uppercase tracking-wider text-slate-700">Recent Activity</h4>
+              <div id="opActivityLog" class="flex flex-col gap-1.5 max-h-56 overflow-y-auto no-scrollbar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PERFORMANCE MODAL ==================== -->
+  <div id="perfModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-3 sm:p-5">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p id="perfModalSub" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400"></p>
+          <h3 id="perfModalTitle" class="text-xl font-black text-[#0c2d57]">Performance</h3>
+        </div>
+        <button id="btnClosePerfModal" type="button" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">Close</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="perfModalPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+          <button type="button" data-pm-period="daily" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Daily</button>
+          <button type="button" data-pm-period="weekly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Weekly</button>
+          <button type="button" data-pm-period="monthly" class="pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase">Monthly</button>
+        </div>
+      </div>
+      <div id="perfModalKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+        <div id="perfChartCaption" class="text-[11px] font-bold text-slate-500 mb-3"></div>
+        <div id="perfModalChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNTS MODAL (WITH ADMIN SWAP/REASSIGN) ==================== -->
+  <div id="accountsModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-[#0c2d57]">Manage Accounts</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Admin can swap or reassign lines across all Line Leaders.</p>
+        </div>
+        <button id="btnCloseAccountsModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
+      </div>
+      <div id="accountsList" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1"></div>
+      <form id="createAccountForm" class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
+        <input id="newAccUser" type="text" placeholder="Username / ID" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
+        <input id="newAccPin" type="text" maxlength="6" placeholder="PIN" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
+        <input id="newAccName" type="text" placeholder="Full Name" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" required />
+        <select id="newAccRole" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#0c2d57] bg-white">
+          <option value="operator">Line Leader</option>
+          <option value="admin">Admin IE</option>
+        </select>
+        <div id="accFormError" class="col-span-2 text-[11px] font-bold text-rose-600 min-h-[14px]"></div>
+        <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Add Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== RESET CONFIRMATION MODAL (2-STEP) ==================== -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
+      <div class="mx-auto w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xl">!</div>
+      <div>
+        <h3 class="text-lg font-black text-slate-800">Confirm Reset Output</h3>
+        <p id="resetConfirmText" class="text-xs font-semibold text-slate-500 mt-1">Output for this line on the active date will be reset to 0 PCS.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnCancelReset" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
+        <button id="btnConfirmReset" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase transition">Reset to 0</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIRST-LOGIN LINE SETUP MODAL ==================== -->
+  <div id="firstLoginSetupModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl flex flex-col gap-4">
+      <div class="text-center">
+        <div class="mx-auto w-12 h-12 rounded-full bg-sky-100 text-[#0c2d57] flex items-center justify-center font-black text-lg mb-2">LL</div>
+        <h3 class="text-lg font-black text-[#0c2d57]">First-Login Line Setup</h3>
+        <p class="text-xs font-semibold text-slate-500 mt-1">Enter your assigned line (auto-created if new) and initial production details.</p>
+      </div>
+      <form id="firstLoginSetupForm" class="grid grid-cols-2 gap-2.5 text-xs">
+        <label class="col-span-2 flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Line Name (e.g. LINE 1 or LINE 9)</span>
+          <input id="setupLineInput" type="text" placeholder="e.g. LINE 1" class="px-3 py-2 rounded-xl border border-slate-300 font-extrabold text-[#0c2d57] uppercase bg-white focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
+        </label>
+        <label class="col-span-2 flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Buyer</span>
+          <input id="setupBuyer" type="text" placeholder="e.g. H&amp;M" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="col-span-2 flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Style</span>
+          <input id="setupStyle" type="text" placeholder="e.g. PO-1042" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">MP (Operators)</span>
+          <input id="setupMp" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">SMV</span>
+          <input id="setupSmv" type="text" inputmode="decimal" placeholder="e.g. 14.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Daily Target</span>
+          <input id="setupTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Work Hours (e.g. 8,5)</span>
+          <input id="setupWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
+        </label>
+        <button type="submit" class="col-span-2 mt-1 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Save &amp; Start Input</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CLOUD SYNC CONFIG MODAL ==================== -->
+  <div id="syncConfigModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-[#0c2d57]">Cloud Sync Configuration</h3>
+          <p class="text-[11px] font-semibold text-slate-500">Optional Firebase Firestore real-time sync. Defaults to clean local release storage.</p>
+        </div>
+        <button id="btnCloseSyncModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
+      </div>
+      <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <div>
+          <div class="text-xs font-extrabold text-slate-800">Enable Real-Time Cloud Sync</div>
+          <div class="text-[10px] font-semibold text-slate-500">Uses Firestore path: <code class="font-mono">/artifacts/{appId}/public/data/release_v1</code></div>
+        </div>
+        <input id="syncEnabledToggle" type="checkbox" class="w-5 h-5 accent-[#0c2d57] cursor-pointer" />
+      </div>
+      <label class="flex flex-col gap-1 text-xs">
+        <span class="text-[10px] font-bold uppercase text-slate-400">Firebase Config JSON</span>
+        <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey":"...","projectId":"...","appId":"..."}' class="px-3 py-2 rounded-xl border border-slate-300 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-[#0c2d57]"></textarea>
+      </label>
+      <div id="syncModalError" class="text-xs font-bold text-rose-600 min-h-[16px]"></div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btnSaveSyncConfig" type="button" class="px-4 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Apply Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-2xl bg-[#0c2d57] text-white text-xs font-extrabold shadow-xl opacity-0 translate-y-2 transition-all duration-200 pointer-events-none">
+    <span id="toastMsg">Done</span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+
+    (function () {
+      'use strict';
+
+      // ==================== RELEASE CONSTANTS ====================
+      const RELEASE_STORAGE_KEY = 'pt_usg_karangjati_release_v1';
+      const SYNC_PREF_KEY = 'pt_usg_karangjati_release_v1_sync';
+      const DEFAULT_FIREBASE_CONFIG = {
+        apiKey: 'AIzaSyDFCNkjEAHMchg9dmcq3egemCIfDSpEb44',
+        authDomain: 'dasbor-sewing-usg.firebaseapp.com',
+        projectId: 'dasbor-sewing-usg',
+        storageBucket: 'dasbor-sewing-usg.firebasestorage.app',
+        messagingSenderId: '843542330438',
+        appId: '1:843542330438:web:d92602ba21317a57f81e47'
+      };
+      const FIRESTORE_COLLECTION = 'usg_sewing_control';
+      const FIRESTORE_DOC_ID = 'release_v1';
+
+      const INITIAL_ACCOUNTS = [
+        { username: 'admin.IE', pin: '1212', name: 'Admin IE', role: 'admin', assignedLine: null }
+      ];
+
+      // ==================== HELPERS ====================
+      const $ = (id) => document.getElementById(id);
+      const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      function parseDecimal(val, fallback) {
+        const cleaned = String(val ?? '').trim().replace(',', '.');
+        const num = parseFloat(cleaned);
+        return Number.isFinite(num) ? num : fallback;
+      }
+
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function shiftDateKey(dateKey, deltaDays) {
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const dt = new Date(y, m - 1, d + deltaDays);
+        const ny = dt.getFullYear();
+        const nm = String(dt.getMonth() + 1).padStart(2, '0');
+        const nd = String(dt.getDate()).padStart(2, '0');
+        return `${ny}-${nm}-${nd}`;
+      }
+
+      function formatDateReadable(dateKey) {
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function normalizeHourlyArray(arr, wh) {
+        const len = Math.max(1, Math.min(12, Math.ceil(Number(wh) || 8)));
+        const src = Array.isArray(arr) ? arr : [];
+        const out = [];
+        for (let i = 0; i < len; i++) out.push(Math.max(0, Math.round(Number(src[i]) || 0)));
+        return out;
+      }
+
+      function getLineFullDayActual(line) {
+        const arr = normalizeHourlyArray(line.hourlyActuals, line.wh);
+        return arr.reduce((s, v) => s + v, 0);
+      }
+
+      // ==================== STATE ====================
+      let recordsByDate = {};
+      let accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+      let activeDate = getTodayKey();
+      let currentUser = null;
+      let currentMode = 'dashboard';
+      let activeLineName = '';
+      let isEditingLineInfo = false;
+      let simulatedHour = 'auto';
+      let chartPeriod = 'daily';
+      let effPeriod = 'daily';
+      let exportPeriod = 'daily';
+      let currentPerfModalLine = null;
+      let saveTimer = null;
+      let toastTimer = null;
+
+      // Firestore sync state (guarded against onSnapshot feedback loops)
+      let syncPref = { enabled: true, configJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2) };
+      let firestoreDb = null;
+      let firestoreDocRef = null;
+      let firestoreUnsub = null;
+      let suppressRemoteWrite = false;
+      let lastRemoteHash = '';
+
+      function computeStateHash(obj) {
+        try {
+          return JSON.stringify({ recordsByDate: obj.recordsByDate || {}, accounts: obj.accounts || [] });
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function getEmptyDayRecord(templateLines = []) {
+        return {
+          lines: templateLines.map(l => ({
+            name: l.name,
+            buyer: l.buyer || '',
+            style: l.style || '',
+            leader: l.leader || '',
+            mp: Math.max(1, Number(l.mp) || 1),
+            smv: Math.max(0.1, Number(l.smv) || 1),
+            target: Math.max(0, Number(l.target) || 0),
+            wh: Math.min(12, Math.max(0.5, Number(l.wh) || 8)),
+            hourlyActuals: normalizeHourlyArray([], l.wh)
+          })),
+          logs: []
+        };
+      }
+
+      function getActiveRecord() {
+        if (!recordsByDate[activeDate]) {
+          const prevKeys = Object.keys(recordsByDate).filter(k => k < activeDate).sort();
+          const latestPrev = prevKeys.length ? recordsByDate[prevKeys[prevKeys.length - 1]] : null;
+          const templateLines = latestPrev && Array.isArray(latestPrev.lines) ? latestPrev.lines : [];
+          recordsByDate[activeDate] = getEmptyDayRecord(templateLines);
+        }
+        return recordsByDate[activeDate];
+      }
+
+      // ==================== STORAGE & SYNC ====================
+      function setSyncStatus(state, label) {
+        const dot = $('syncStatusDot');
+        const text = $('syncStatusText');
+        if (!dot || !text) return;
+        text.textContent = label;
+        if (state === 'live') {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+        } else if (state === 'saving') {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+        } else if (state === 'error') {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+        }
+      }
+
+      function saveLocalRelease() {
+        try {
+          localStorage.setItem(RELEASE_STORAGE_KEY, JSON.stringify({
+            recordsByDate,
+            accounts,
+            savedAt: Date.now()
+          }));
+        } catch (_) {
+          // Ignore storage quota errors
+        }
+      }
+
+      async function pushCloudRelease(payloadHash) {
+        if (!syncPref.enabled || !firestoreDb || !firestoreDocRef) return;
+        if (payloadHash === lastRemoteHash) return;
+        try {
+          await setDoc(firestoreDocRef, {
+            recordsByDate,
+            accounts,
+            appSettings: {
+              updatedAt: new Date().toISOString()
+            }
+          }, { merge: false });
+          lastRemoteHash = payloadHash;
+          setSyncStatus('live', 'Firestore Connected');
+        } catch (_) {
+          setSyncStatus('error', 'Offline (Local)');
+        }
+      }
+
+      function persistState() {
+        if (suppressRemoteWrite) return;
+        setSyncStatus('saving', syncPref.enabled ? 'Syncing...' : 'Saving Local...');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(async () => {
+          saveLocalRelease();
+          const payloadHash = computeStateHash({ recordsByDate, accounts });
+          if (syncPref.enabled && firestoreDb && firestoreDocRef) {
+            await pushCloudRelease(payloadHash);
+          } else {
+            setSyncStatus('local', 'Offline (Local)');
+          }
+        }, 220);
+      }
+
+      function loadLocalRelease() {
+        try {
+          const syncRaw = localStorage.getItem(SYNC_PREF_KEY);
+          if (syncRaw) {
+            const parsedSync = JSON.parse(syncRaw);
+            syncPref = {
+              enabled: Boolean(parsedSync.enabled),
+              configJson: String(parsedSync.configJson || '')
+            };
+          }
+        } catch (_) {}
+
+        try {
+          const raw = localStorage.getItem(RELEASE_STORAGE_KEY);
+          if (!raw) {
+            recordsByDate = {};
+            accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+            setSyncStatus('local', 'Local Clean');
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          recordsByDate = (parsed && typeof parsed.recordsByDate === 'object' && parsed.recordsByDate) ? parsed.recordsByDate : {};
+          accounts = (Array.isArray(parsed?.accounts) && parsed.accounts.length) ? parsed.accounts : JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+          setSyncStatus('local', 'Local Ready');
+        } catch (_) {
+          recordsByDate = {};
+          accounts = JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+          setSyncStatus('local', 'Local Clean');
+        }
+      }
+
+      function teardownFirestoreSync() {
+        if (typeof firestoreUnsub === 'function') {
+          firestoreUnsub();
+          firestoreUnsub = null;
+        }
+        firestoreDb = null;
+        firestoreDocRef = null;
+      }
+
+      async function initFirestoreSync() {
+        teardownFirestoreSync();
+        if (!syncPref.enabled) {
+          setSyncStatus('local', 'Offline (Local)');
+          return;
+        }
+
+        let cfgObj = DEFAULT_FIREBASE_CONFIG;
+        try {
+          if (syncPref.configJson && syncPref.configJson.trim()) {
+            cfgObj = JSON.parse(syncPref.configJson.trim());
+          }
+        } catch (_) {
+          setSyncStatus('error', 'Invalid Config');
+          showToast('Invalid Firebase config JSON. Falling back to local.');
+          return;
+        }
+
+        if (!cfgObj || !cfgObj.apiKey || !cfgObj.projectId) {
+          setSyncStatus('error', 'Missing Config');
+          showToast('Firebase config incomplete. Falling back to local.');
+          return;
+        }
+
+        try {
+          setSyncStatus('saving', 'Syncing...');
+          const appName = `usg_release_${cfgObj.projectId}`;
+          const app = initializeApp(cfgObj, appName);
+          firestoreDb = getFirestore(app);
+          firestoreDocRef = doc(firestoreDb, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
+
+          const snap = await getDoc(firestoreDocRef);
+          if (!snap.exists()) {
+            await setDoc(firestoreDocRef, {
+              recordsByDate,
+              accounts,
+              appSettings: {
+                updatedAt: new Date().toISOString()
+              }
+            });
+          }
+
+          firestoreUnsub = onSnapshot(
+            firestoreDocRef,
+            (docSnap) => {
+              if (!docSnap.exists()) return;
+              const data = docSnap.data();
+              const incomingHash = computeStateHash(data);
+              if (!incomingHash || incomingHash === lastRemoteHash) return;
+
+              suppressRemoteWrite = true;
+              lastRemoteHash = incomingHash;
+              recordsByDate = (data.recordsByDate && typeof data.recordsByDate === 'object') ? data.recordsByDate : {};
+              accounts = (Array.isArray(data.accounts) && data.accounts.length) ? data.accounts : JSON.parse(JSON.stringify(INITIAL_ACCOUNTS));
+              if (currentUser) {
+                const refreshed = accounts.find(a => a.username.toLowerCase() === currentUser.username.toLowerCase());
+                if (refreshed) {
+                  currentUser = refreshed;
+                  if (refreshed.role === 'operator' && refreshed.assignedLine) {
+                    activeLineName = refreshed.assignedLine;
+                  }
+                }
+              }
+              saveLocalRelease();
+              renderAll();
+              suppressRemoteWrite = false;
+              setSyncStatus('live', 'Firestore Connected');
+            },
+            () => {
+              setSyncStatus('error', 'Offline (Local)');
+            }
+          );
+
+          setSyncStatus('live', 'Firestore Connected');
+        } catch (_) {
+          setSyncStatus('error', 'Offline (Local)');
+        }
+      }
+
+      // ==================== METRICS & AGGREGATION ====================
+      function getActiveHour() {
+        if (simulatedHour !== 'auto') return Math.max(1, Math.min(12, Number(simulatedHour) || 1));
+        const h = new Date().getHours();
+        if (h < 8) return 1;
+        return Math.min(8, Math.max(1, h - 7));
+      }
+
+      function calcLineMetrics(line, hrOverride) {
+        const wh = Math.max(0.5, Number(line.wh) || 8);
+        const hrLimit = hrOverride !== undefined ? hrOverride : getActiveHour();
+        const hr = Math.min(wh, Math.max(0.5, Number(hrLimit) || 1));
+        const exactPerHour = (Number(line.target) || 0) / wh;
+        const perHour = Math.round(exactPerHour);
+        const presentTarget = Math.min(Number(line.target) || 0, Math.round(exactPerHour * hr));
+        const slots = normalizeHourlyArray(line.hourlyActuals, wh);
+        const fullSlots = Math.floor(hr);
+        const frac = hr - fullSlots;
+        let actual = 0;
+        for (let i = 0; i < Math.min(fullSlots, slots.length); i++) actual += slots[i];
+        if (frac > 0 && fullSlots < slots.length) actual += Math.round(slots[fullSlots] * frac);
+
+        const mp = Math.max(1, Number(line.mp) || 1);
+        const smv = Math.max(0.1, Number(line.smv) || 1);
+        const producedMins = actual * smv;
+        const availableMins = mp * hr * 60;
+        const eff = availableMins > 0 ? Math.min(150, Math.round((producedMins / availableMins) * 100)) : 0;
+        const variance = actual - presentTarget;
+        return { wh, hr, exactPerHour, perHour, presentTarget, actual, producedMins, availableMins, eff, variance, slots };
+      }
+
+      function calcOverallEfficiency(lineList, hrOverride) {
+        let totalProd = 0;
+        let totalAvail = 0;
+        lineList.forEach(l => {
+          const m = calcLineMetrics(l, hrOverride);
+          totalProd += m.producedMins;
+          totalAvail += m.availableMins;
+        });
+        return totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+      }
+
+      function getPeriodDateKeys(period) {
+        if (period === 'weekly') {
+          return Object.keys(recordsByDate)
+            .filter(k => k <= activeDate && k >= shiftDateKey(activeDate, -6))
+            .sort();
+        }
+        if (period === 'monthly') {
+          const prefix = activeDate.slice(0, 7);
+          return Object.keys(recordsByDate)
+            .filter(k => k.startsWith(prefix) && k <= activeDate)
+            .sort();
+        }
+        return [activeDate];
+      }
+
+      function aggregateLinesForPeriod(period) {
+        const keys = getPeriodDateKeys(period);
+        const map = new Map();
+        const activeRec = getActiveRecord();
+        activeRec.lines.forEach(l => {
+          map.set(l.name, { name: l.name, buyer: l.buyer, style: l.style, leader: l.leader, mp: l.mp, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0 });
+        });
+
+        keys.forEach(dk => {
+          const rec = recordsByDate[dk];
+          if (!rec || !Array.isArray(rec.lines)) return;
+          const isTodayActive = dk === activeDate && period === 'daily';
+          rec.lines.forEach(l => {
+            if (!map.has(l.name)) {
+              map.set(l.name, { name: l.name, buyer: l.buyer, style: l.style, leader: l.leader, mp: l.mp, smv: l.smv, target: 0, actual: 0, prodMins: 0, availMins: 0, days: 0 });
+            }
+            const agg = map.get(l.name);
+            const m = calcLineMetrics(l, isTodayActive ? getActiveHour() : Number(l.wh) || 8);
+            agg.target += Number(l.target) || 0;
+            agg.actual += m.actual;
+            agg.prodMins += m.producedMins;
+            agg.availMins += m.availableMins;
+            agg.days += 1;
+          });
+        });
+
+        return Array.from(map.values()).map(a => ({
+          ...a,
+          eff: a.availMins > 0 ? Math.min(150, Math.round((a.prodMins / a.availMins) * 100)) : 0,
+          isBehind: a.actual < a.target
+        }));
+      }
+
+      // ==================== UI HELPERS ====================
+      function showToast(msg) {
+        const t = $('toast');
+        const m = $('toastMsg');
+        if (!t || !m) return;
+        m.textContent = msg;
+        t.classList.remove('opacity-0', 'translate-y-2');
+        t.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.classList.add('opacity-0', 'translate-y-2');
+          t.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      function updateClock() {
+        const now = new Date();
+        if ($('liveClock')) $('liveClock').textContent = now.toTimeString().slice(0, 8);
+        if ($('liveDate')) {
+          $('liveDate').textContent = now.toLocaleDateString('en-US', {
+            weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+          }).toUpperCase();
+        }
+      }
+
+      function setMode(mode) {
+        currentMode = mode;
+        $('dashboardView')?.classList.toggle('hidden', mode !== 'dashboard');
+        $('operatorView')?.classList.toggle('hidden', mode !== 'operator');
+        $('operatorView')?.classList.toggle('flex', mode === 'operator');
+        document.querySelectorAll('.mode-tab').forEach(btn => {
+          const active = btn.dataset.mode === mode;
+          btn.className = active
+            ? 'mode-tab px-5 py-1.5 rounded-full text-xs font-extrabold transition bg-[#0c2d57] text-white shadow-sm'
+            : 'mode-tab px-5 py-1.5 rounded-full text-xs font-bold transition text-slate-600 hover:bg-white/70';
+        });
+        renderAll();
+      }
+
+      // ==================== CHARTS FOR PDF ====================
+      function buildHourlyChartDataUrl(lines, activeHr, exactCombinedTargetPerHr) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 960;
+        canvas.height = 380;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const maxSlots = Math.max(8, ...lines.map(l => Math.ceil(Number(l.wh) || 8)));
+        const totals = Array(maxSlots).fill(0);
+        lines.forEach(l => {
+          const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
+          for (let i = 0; i < Math.min(slots.length, activeHr); i++) totals[i] += slots[i];
+        });
+
+        const maxVal = Math.max(exactCombinedTargetPerHr * 1.25, ...totals, 50);
+        const padL = 64, padR = 30, padT = 44, padB = 56;
+        const chartW = canvas.width - padL - padR;
+        const chartH = canvas.height - padT - padB;
+
+        ctx.fillStyle = '#0c2d57';
+        ctx.font = 'bold 18px Arial';
+        ctx.fillText(`Hourly Production (All Lines) — Active HR ${activeHr}`, padL, 26);
+
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + chartH);
+        ctx.lineTo(padL + chartW, padT + chartH);
+        ctx.stroke();
+
+        const targetY = padT + chartH - (exactCombinedTargetPerHr / maxVal) * chartH;
+        ctx.save();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padL, targetY);
+        ctx.lineTo(padL + chartW, targetY);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#b45309';
+        ctx.font = 'bold 12px Arial';
+        ctx.fillText(`Target/Hr: ${fmt(Math.round(exactCombinedTargetPerHr))}`, padL + chartW - 125, Math.max(padT + 12, targetY - 6));
+
+        const slotW = chartW / maxSlots;
+        const barW = Math.min(54, slotW * 0.62);
+        totals.forEach((v, i) => {
+          const hr = i + 1;
+          const x = padL + i * slotW + (slotW - barW) / 2;
+          const isFuture = hr > activeHr;
+          const h = isFuture ? 0 : Math.max(4, (v / maxVal) * chartH);
+          ctx.fillStyle = isFuture ? '#e2e8f0' : (v < exactCombinedTargetPerHr ? '#e11d48' : '#10b981');
+          ctx.fillRect(x, padT + chartH - h, barW, h);
+          ctx.fillStyle = isFuture ? '#94a3b8' : '#0f172a';
+          ctx.font = 'bold 12px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText(isFuture ? '-' : fmt(v), x + barW / 2, padT + chartH - h - 6);
+          ctx.fillStyle = hr === activeHr ? '#0c2d57' : '#64748b';
+          ctx.fillText(`HR ${hr}`, x + barW / 2, padT + chartH + 22);
+        });
+        ctx.textAlign = 'left';
+        return canvas.toDataURL('image/png');
+      }
+
+      function buildEfficiencyChartDataUrl(lines, activeHr) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 960;
+        canvas.height = 380;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const data = lines.map(l => ({ name: l.name, eff: calcLineMetrics(l, activeHr).eff })).sort((a, b) => b.eff - a.eff);
+        const maxEff = Math.max(100, ...data.map(d => d.eff));
+        const padL = 64, padR = 30, padT = 44, padB = 56;
+        const chartW = canvas.width - padL - padR;
+        const chartH = canvas.height - padT - padB;
+
+        ctx.fillStyle = '#0c2d57';
+        ctx.font = 'bold 18px Arial';
+        ctx.fillText(`Line Efficiency (%) vs Standard 70% — HR ${activeHr}`, padL, 26);
+
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, padT + chartH);
+        ctx.lineTo(padL + chartW, padT + chartH);
+        ctx.stroke();
+
+        const stdY = padT + chartH - (70 / maxEff) * chartH;
+        ctx.save();
+        ctx.setLineDash([8, 6]);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padL, stdY);
+        ctx.lineTo(padL + chartW, stdY);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#b45309';
+        ctx.font = 'bold 12px Arial';
+        ctx.fillText('Std: 70%', padL + chartW - 65, Math.max(padT + 12, stdY - 6));
+
+        const slotW = chartW / Math.max(1, data.length);
+        const barW = Math.min(54, slotW * 0.62);
+        data.forEach((d, i) => {
+          const x = padL + i * slotW + (slotW - barW) / 2;
+          const h = Math.max(4, (d.eff / maxEff) * chartH);
+          ctx.fillStyle = d.eff < 70 ? '#f59e0b' : '#10b981';
+          ctx.fillRect(x, padT + chartH - h, barW, h);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 12px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${d.eff}%`, x + barW / 2, padT + chartH - h - 6);
+          ctx.fillStyle = '#475569';
+          ctx.fillText(d.name, x + barW / 2, padT + chartH + 22);
+        });
+        ctx.textAlign = 'left';
+        return canvas.toDataURL('image/png');
+      }
+
+      // ==================== EXPORT PDF, EXCEL & CSV ====================
+      function drawPdfLetterhead(doc, pageW, activeHr, pageNum) {
+        doc.setFillColor(12, 45, 87);
+        doc.rect(0, 0, pageW, 74, 'F');
+        doc.setFillColor(245, 183, 39);
+        doc.rect(0, 74, pageW, 4, 'F');
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(17);
+        doc.text('PT UNGARAN SARI GARMENTS KARANGJATI', 40, 32);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(220, 232, 245);
+        doc.text('EST. 1975  |  Busana Apparel Group', 40, 51);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(255, 255, 255);
+        doc.text('SEWING PRODUCTION REPORT', pageW - 40, 32, { align: 'right' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(200, 218, 238);
+        doc.text(`Date: ${formatDateReadable(activeDate)}  ·  HR ${activeHr}  ·  Page ${pageNum}/2`, pageW - 40, 51, { align: 'right' });
+      }
+
+      function exportPdfReport() {
+        try {
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            showToast('PDF library not available.');
+            return;
+          }
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF('l', 'pt', 'a4');
+          const pageW = doc.internal.pageSize.getWidth();
+          const activeHr = getActiveHour();
+          const periodLabel = exportPeriod === 'weekly' ? 'Weekly (7 Days)' : exportPeriod === 'monthly' ? 'Monthly' : 'Daily';
+          const aggData = aggregateLinesForPeriod(exportPeriod);
+          const lines = getActiveRecord().lines;
+
+          drawPdfLetterhead(doc, pageW, activeHr, 1);
+
+          const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
+          const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
+          const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
+          const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
+          const gap = Math.max(0, totalPlan - totalAct);
+          const ach = totalPlan > 0 ? Math.round((totalAct / totalPlan) * 100) : 0;
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+
+          const kpis = [
+            { label: `${periodLabel.toUpperCase()} PLAN`, val: `${fmt(totalPlan)} PCS` },
+            { label: 'ACTUAL OUTPUT', val: `${fmt(totalAct)} PCS` },
+            { label: 'PRODUCTION GAP', val: `${fmt(gap)} PCS` },
+            { label: 'ACHIEVEMENT', val: `${ach}%` },
+            { label: 'OVERALL EFF.', val: `${avgEff}%` }
+          ];
+          const cardGap = 10;
+          const cardW = (pageW - 80 - cardGap * 4) / 5;
+          kpis.forEach((k, idx) => {
+            const x = 40 + idx * (cardW + cardGap);
+            doc.setFillColor(244, 248, 252);
+            doc.setDrawColor(203, 213, 225);
+            doc.roundedRect(x, 92, cardW, 44, 5, 5, 'FD');
+            doc.setFontSize(7.5);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(100, 116, 139);
+            doc.text(k.label, x + cardW / 2, 108, { align: 'center' });
+            doc.setFontSize(12);
+            doc.setTextColor(12, 45, 87);
+            doc.text(k.val, x + cardW / 2, 126, { align: 'center' });
+          });
+
+          const body = aggData.map(d => {
+            const variance = d.actual - d.target;
+            return [
+              d.name, d.buyer, d.style, d.leader,
+              d.mp, d.smv, d.days, fmt(d.target), fmt(d.actual),
+              variance < 0 ? fmt(variance) : `+${fmt(variance)}`, `${d.eff}%`
+            ];
+          });
+
+          doc.autoTable({
+            startY: 150,
+            head: [['Line', 'Buyer', 'Style', 'Line Leader', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF']],
+            body,
+            theme: 'grid',
+            headStyles: { fillColor: [12, 45, 87], textColor: 255, fontStyle: 'bold', halign: 'center' },
+            styles: { fontSize: 8, cellPadding: 4.5, valign: 'middle' },
+            alternateRowStyles: { fillColor: [248, 250, 252] },
+            didParseCell: (data) => {
+              if (data.section === 'body' && data.column.index === 9) {
+                const raw = String(data.cell.raw || '');
+                data.cell.styles.fontStyle = 'bold';
+                data.cell.styles.textColor = raw.startsWith('-') ? [190, 18, 60] : [4, 120, 87];
+              }
+              if (data.section === 'body' && data.column.index === 10) {
+                const val = parseInt(String(data.cell.raw || '0'), 10);
+                data.cell.styles.fontStyle = 'bold';
+                data.cell.styles.textColor = val < 70 ? [180, 83, 9] : [4, 120, 87];
+              }
+            }
+          });
+
+          const exactCombinedTargetPerHr = lines.reduce((s, l) => s + calcLineMetrics(l, activeHr).exactPerHour, 0);
+          doc.addPage();
+          drawPdfLetterhead(doc, pageW, activeHr, 2);
+          const hourlyImg = buildHourlyChartDataUrl(lines, activeHr, exactCombinedTargetPerHr);
+          const effImg = buildEfficiencyChartDataUrl(lines, activeHr);
+          doc.addImage(hourlyImg, 'PNG', 40, 96, pageW - 80, 220);
+          doc.addImage(effImg, 'PNG', 40, 332, pageW - 80, 220);
+
+          doc.save(`USG_Karangjati_Release_${exportPeriod}_${activeDate}.pdf`);
+          showToast(`PDF (${periodLabel}) downloaded.`);
+        } catch (_) {
+          showToast('Could not generate PDF.');
+        }
+      }
+
+      function exportExcelWithChart() {
+        try {
+          const periodLabel = exportPeriod === 'weekly' ? 'Weekly (7 Days)' : exportPeriod === 'monthly' ? 'Monthly' : 'Daily';
+          const aggData = aggregateLinesForPeriod(exportPeriod);
+          const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
+          const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
+          const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
+          const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+
+          const maxVal = Math.max(100, ...aggData.map(d => Math.max(d.target, d.actual)));
+          const barWidth = 28;
+          const gapW = 24;
+          const chartH = 220;
+          const svgW = Math.max(680, aggData.length * (barWidth * 2 + gapW) + 80);
+
+          const svgBars = aggData.map((d, i) => {
+            const x = 50 + i * (barWidth * 2 + gapW);
+            const tH = Math.max(4, Math.round((d.target / maxVal) * (chartH - 50)));
+            const aH = Math.max(4, Math.round((d.actual / maxVal) * (chartH - 50)));
+            const color = d.actual < d.target ? '#e11d48' : '#10b981';
+            return `
+              <rect x="${x}" y="${chartH - 25 - tH}" width="${barWidth}" height="${tH}" fill="#cbd5e1" />
+              <rect x="${x + barWidth + 2}" y="${chartH - 25 - aH}" width="${barWidth}" height="${aH}" fill="${color}" />
+              <text x="${x + barWidth}" y="${chartH - 8}" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#1e293b">${esc(d.name)}</text>
+              <text x="${x + barWidth + 2 + barWidth / 2}" y="${chartH - 30 - aH}" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="${color}">${d.actual}</text>
+            `;
+          }).join('');
+
+          const tableRows = aggData.map((d, idx) => {
+            const r = idx + 6;
+            return `
+              <tr>
+                <td>${esc(d.name)}</td>
+                <td>${esc(d.buyer)}</td>
+                <td>${esc(d.style)}</td>
+                <td>${esc(d.leader)}</td>
+                <td>${d.mp}</td>
+                <td>${d.smv}</td>
+                <td>${d.days}</td>
+                <td>${d.target}</td>
+                <td>${d.actual}</td>
+                <td>=I${r}-H${r}</td>
+                <td>${d.eff}%</td>
+              </tr>
+            `;
+          }).join('');
+
+          const totalRowIdx = 6 + aggData.length;
+          const html = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+            <head><meta charset="UTF-8"><style>
+              body { font-family: Arial, sans-serif; }
+              th { background:#0c2d57; color:#ffffff; font-weight:bold; border:1px solid #cbd5e1; padding:6px; }
+              td { border:1px solid #cbd5e1; padding:5px; }
+            </style></head>
+            <body>
+              <table>
+                <tr><th colspan="11" style="font-size:16px;">PT UNGARAN SARI GARMENTS KARANGJATI — ${periodLabel.toUpperCase()} REPORT</th></tr>
+                <tr><td colspan="11">Date: ${activeDate} | Period: ${periodLabel} | Plan: ${totalPlan} PCS | Actual: ${totalAct} PCS | Overall EFF: ${avgEff}%</td></tr>
+                <tr><td colspan="11"></td></tr>
+                <tr>
+                  <th>Line</th><th>Buyer</th><th>Style</th><th>Line Leader</th>
+                  <th>MP</th><th>SMV</th><th>Days</th><th>Target</th><th>Actual</th><th>Variance (Formula)</th><th>EFF</th>
+                </tr>
+                ${tableRows}
+                <tr>
+                  <th colspan="7">TOTAL</th>
+                  <th>=SUM(H6:H${totalRowIdx - 1})</th>
+                  <th>=SUM(I6:I${totalRowIdx - 1})</th>
+                  <th>=I${totalRowIdx}-H${totalRowIdx}</th>
+                  <th>${avgEff}%</th>
+                </tr>
+              </table>
+              <br/>
+              <div style="font-weight:bold; color:#0c2d57; margin-bottom:6px;">TARGET VS ACTUAL CHART (${periodLabel.toUpperCase()})</div>
+              <svg width="${svgW}" height="${chartH}" xmlns="http://www.w3.org/2000/svg">
+                <line x1="40" y1="${chartH - 25}" x2="${svgW - 10}" y2="${chartH - 25}" stroke="#64748b" stroke-width="1.5"/>
+                ${svgBars}
+              </svg>
+            </body></html>`;
+
+          const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `USG_Karangjati_Release_${exportPeriod}_${activeDate}.xls`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`Excel (${periodLabel}) downloaded.`);
+        } catch (_) {
+          showToast('Could not generate Excel file.');
+        }
+      }
+
+      function exportCsvReport() {
+        try {
+          const activeHr = getActiveHour();
+          const periodLabel = exportPeriod === 'weekly' ? 'Weekly (7 Days)' : exportPeriod === 'monthly' ? 'Monthly' : 'Daily';
+          const aggData = aggregateLinesForPeriod(exportPeriod);
+          const totalPlan = aggData.reduce((s, d) => s + d.target, 0);
+          const totalAct = aggData.reduce((s, d) => s + d.actual, 0);
+          const totalProd = aggData.reduce((s, d) => s + d.prodMins, 0);
+          const totalAvail = aggData.reduce((s, d) => s + d.availMins, 0);
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+
+          const csvRows = [
+            ['PT UNGARAN SARI GARMENTS KARANGJATI - BUSANA APPAREL GROUP'],
+            [`SEWING PRODUCTION REPORT (${periodLabel.toUpperCase()})`],
+            [`Date: ${activeDate}`, `Period: ${periodLabel}`, `Active Hour: HR ${activeHr}`, `Plan: ${totalPlan}`, `Actual: ${totalAct}`, `Overall EFF: ${avgEff}%`],
+            [],
+            ['Line', 'Buyer', 'Style', 'Line Leader', 'MP', 'SMV', 'Days', `${periodLabel} Target`, 'Actual', 'Variance', 'EFF (%)']
+          ];
+
+          aggData.forEach(d => {
+            csvRows.push([
+              d.name, d.buyer, d.style, d.leader,
+              d.mp, d.smv, d.days, d.target, d.actual, d.actual - d.target, `${d.eff}%`
+            ]);
+          });
+
+          const csvContent = csvRows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+          const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `USG_Karangjati_Release_${exportPeriod}_${activeDate}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`CSV (${periodLabel}) downloaded.`);
+        } catch (_) {
+          showToast('Could not generate CSV.');
+        }
+      }
+
+      // ==================== RENDER DASHBOARD ====================
+      function renderDashboard() {
+        const rec = getActiveRecord();
+        const lines = rec.lines;
+        const activeHr = getActiveHour();
+
+        if ($('activeDatePicker') && $('activeDatePicker').value !== activeDate) {
+          $('activeDatePicker').value = activeDate;
+        }
+
+        const totalPlan = lines.reduce((s, l) => s + (Number(l.target) || 0), 0);
+        const totalActual = lines.reduce((s, l) => s + calcLineMetrics(l, activeHr).actual, 0);
+        const gap = Math.max(0, totalPlan - totalActual);
+        const ach = totalPlan > 0 ? Math.round((totalActual / totalPlan) * 100) : 0;
+        const avgEffTop = calcOverallEfficiency(lines, activeHr);
+
+        $('kpiPlan').textContent = fmt(totalPlan);
+        $('kpiActual').textContent = fmt(totalActual);
+        $('kpiActualSub').textContent = `PCS Produced (up to HR ${activeHr})`;
+        $('kpiGap').textContent = fmt(gap);
+        $('kpiAchievement').textContent = `${ach}%`;
+        const kpiEffEl = $('kpiEfficiency');
+        if (kpiEffEl) {
+          kpiEffEl.textContent = `${avgEffTop}%`;
+          kpiEffEl.className = `text-3xl sm:text-4xl font-black tabular-nums mt-2 leading-none ${avgEffTop < 70 ? 'text-amber-600' : 'text-emerald-700'}`;
+        }
+        $('activeLinesBadge').textContent = `${lines.length} Active Lines`;
+        $('hourlyActiveBadge').textContent = `Active: HR ${activeHr}`;
+
+        const grid = $('linesGrid');
+        const behindList = [];
+        const lowEffList = [];
+
+        if (!lines.length) {
+          grid.innerHTML = `
+            <div class="col-span-full glass-card rounded-2xl p-8 text-center flex flex-col items-center gap-2">
+              <div class="text-sm font-black text-[#0c2d57] uppercase">No Production Lines Configured for ${esc(formatDateReadable(activeDate))}</div>
+              <p class="text-xs font-semibold text-slate-500 max-w-md">Switch to <strong>Line Leader / Admin Input</strong> to sign in as Admin IE and create accounts or set up lines.</p>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = lines.map(l => {
+            const m = calcLineMetrics(l, activeHr);
+            const isBehind = m.variance < 0;
+            const pctOfPresent = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
+            if (isBehind) behindList.push({ ...l, m });
+            if (m.eff < 70) lowEffList.push({ ...l, m });
+
+            return `
+              <article data-line-card="${esc(l.name)}" class="glass-card rounded-2xl p-4 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition border-t-[4px] ${isBehind ? 'border-t-rose-500' : 'border-t-emerald-500'} flex flex-col gap-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <h3 class="text-lg font-black text-slate-800 leading-tight truncate">${esc(l.name)}</h3>
+                    <p class="text-[11px] font-bold text-slate-500 truncate">${esc(l.buyer)} &middot; ${esc(l.style)}</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
+                      ${isBehind ? 'Attention' : 'Complete'}
+                    </span>
+                    <div class="text-[10px] font-bold text-slate-400 mt-1">${m.wh} HRS</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <span class="font-semibold truncate">LL: <strong class="text-slate-800">${esc(l.leader)}</strong></span>
+                  <span class="font-bold tabular-nums whitespace-nowrap">MP:${l.mp} &middot; SMV:${l.smv} &middot; <span class="${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'}">EFF:${m.eff}%</span></span>
+                </div>
+                <div class="flex items-baseline justify-between gap-2 pt-1">
+                  <div class="text-2xl font-black text-slate-800 tabular-nums leading-none">
+                    ${fmt(m.actual)} <span class="text-sm font-bold text-slate-400">/ ${fmt(m.presentTarget)}</span>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[10px] font-bold uppercase text-slate-400 leading-none">Daily Target</div>
+                    <div class="text-base font-black text-[#0c2d57] tabular-nums leading-tight">${fmt(l.target)}</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
+                    <span class="${isBehind ? 'text-rose-600' : 'text-emerald-700'} tabular-nums">${isBehind ? fmt(m.variance) : '+' + fmt(m.variance)} PCS</span>
+                    <span class="text-slate-500 tabular-nums">${pctOfPresent}% (HR ${m.hr})</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pctOfPresent}%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mt-1 tabular-nums">
+                    <span>Target/Hr: ${fmt(m.perHour)} PCS</span>
+                    <span>Target HR ${m.hr}: ${fmt(m.presentTarget)}</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          grid.querySelectorAll('[data-line-card]').forEach(card => {
+            card.addEventListener('click', () => openPerfModal(card.dataset.lineCard));
+          });
+        }
+
+        $('attCountBadge').textContent = behindList.length;
+        const attEl = $('attentionContainer');
+        attEl.innerHTML = behindList.length === 0
+          ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">No lines behind present target.</div>`
+          : behindList.map(l => `
+              <div data-att-line="${esc(l.name)}" class="cursor-pointer rounded-xl bg-rose-50/80 border border-rose-200 p-3 flex items-center justify-between hover:bg-rose-100/70 transition">
+                <div>
+                  <div class="text-sm font-black text-slate-800">${esc(l.name)}</div>
+                  <div class="text-[11px] font-semibold text-slate-500">${esc(l.buyer)} &middot; ${esc(l.style)}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-black text-rose-600 tabular-nums">${fmt(l.m.variance)} PCS</div>
+                  <div class="text-[10px] font-bold text-slate-500">EFF: ${l.m.eff}%</div>
+                </div>
+              </div>
+            `).join('');
+        attEl.querySelectorAll('[data-att-line]').forEach(el => {
+          el.addEventListener('click', () => openPerfModal(el.dataset.attLine));
+        });
+
+        $('effCountBadge').textContent = lowEffList.length;
+        const effEl = $('effAttentionContainer');
+        effEl.innerHTML = lowEffList.length === 0
+          ? `<div class="col-span-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">No lines below 70% efficiency.</div>`
+          : lowEffList.map(l => `
+              <div data-eff-line="${esc(l.name)}" class="cursor-pointer rounded-xl bg-amber-50/80 border border-amber-200 p-3 flex items-center justify-between hover:bg-amber-100/70 transition">
+                <div>
+                  <div class="text-sm font-black text-slate-800">${esc(l.name)}</div>
+                  <div class="text-[11px] font-semibold text-slate-500">${esc(l.buyer)} &middot; MP:${l.mp}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-black text-amber-700 tabular-nums">${l.m.eff}%</div>
+                  <div class="text-[10px] font-bold text-slate-500">SMV: ${l.smv}</div>
+                </div>
+              </div>
+            `).join('');
+        effEl.querySelectorAll('[data-eff-line]').forEach(el => {
+          el.addEventListener('click', () => openPerfModal(el.dataset.effLine));
+        });
+
+        // Hourly Bar Chart (exact combined target/hr)
+        const maxSlots = Math.max(8, ...lines.map(l => Math.ceil(Number(l.wh) || 8)));
+        const hrTotals = Array(maxSlots).fill(0);
+        const exactCombinedTargetPerHr = lines.reduce((s, l) => s + calcLineMetrics(l, activeHr).exactPerHour, 0);
+        const displayTargetPerHr = Math.round(exactCombinedTargetPerHr);
+        lines.forEach(l => {
+          const slots = normalizeHourlyArray(l.hourlyActuals, l.wh);
+          for (let i = 0; i < Math.min(slots.length, activeHr); i++) hrTotals[i] += slots[i];
+        });
+        const maxHrVal = Math.max(exactCombinedTargetPerHr * 1.25, ...hrTotals, 50);
+        const targetLinePct = Math.min(100, Math.round((exactCombinedTargetPerHr / maxHrVal) * 100));
+
+        $('hourlyBarChart').innerHTML = `
+          <div class="relative h-52 sm:h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+            <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${targetLinePct}%">
+              <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold tabular-nums">Target/Hr: ${fmt(displayTargetPerHr)}</span>
+            </div>
+            ${hrTotals.map((val, idx) => {
+              const hr = idx + 1;
+              const isFuture = hr > activeHr;
+              const isBehindHr = val < exactCombinedTargetPerHr;
+              const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxHrVal) * 100));
+              return `
+                <div class="flex-1 flex flex-col items-center justify-end h-full relative z-20">
+                  <span class="text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
+                  <div class="w-full max-w-[48px] rounded-t-lg shadow-sm transition-all duration-300 ${isFuture ? 'bg-slate-200 opacity-40' : isBehindHr ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'}" style="height:${hPct}%"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
+            ${hrTotals.map((_, idx) => {
+              const hr = idx + 1;
+              return `<div class="flex-1 text-center"><span class="inline-block px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span></div>`;
+            }).join('')}
+          </div>
+        `;
+
+        // All Lines Performance Chart
+        document.querySelectorAll('.dash-period-btn').forEach(btn => {
+          const active = btn.dataset.dashPeriod === chartPeriod;
+          btn.className = active
+            ? 'dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition'
+            : 'dash-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition';
+        });
+
+        const periodData = aggregateLinesForPeriod(chartPeriod);
+        const allLinesEl = $('allLinesDashChart');
+        if (!periodData.length) {
+          allLinesEl.innerHTML = `<div class="h-60 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">No line data recorded yet.</div>`;
+        } else {
+          const maxVal = Math.max(...periodData.map(d => Math.max(d.actual, d.target)), 100);
+          allLinesEl.innerHTML = `
+            <div class="h-60 sm:h-64 flex items-end justify-between gap-2 sm:gap-4 px-1 sm:px-4 border-b-2 border-slate-300">
+              ${periodData.map(d => {
+                const targetPct = Math.max(4, Math.round((d.target / maxVal) * 100));
+                const actualPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center justify-end h-full group cursor-pointer" data-dash-perf-line="${esc(d.name)}" title="Click to view ${esc(d.name)} chart">
+                    <span class="mb-1 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tabular-nums ${d.eff < 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${d.eff}%</span>
+                    <div class="w-full flex items-end justify-center gap-0.5 sm:gap-1 h-[82%]">
+                      <div class="w-1/2 max-w-[22px] rounded-t-md bg-slate-200 border border-slate-300/70 transition-all duration-300" style="height:${targetPct}%"></div>
+                      <div class="w-1/2 max-w-[22px] rounded-t-md shadow-sm transition-all duration-300 ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${actualPct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-start justify-between gap-2 sm:gap-4 px-1 sm:px-4 mt-2">
+              ${periodData.map(d => `
+                <div class="flex-1 text-center cursor-pointer" data-dash-perf-line="${esc(d.name)}">
+                  <div class="text-[10px] sm:text-xs font-black text-slate-800 truncate">${esc(d.name)}</div>
+                  <div class="text-[9px] sm:text-[10px] font-bold tabular-nums leading-tight ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</div>
+                  <div class="text-[9px] font-semibold text-slate-400 tabular-nums leading-tight">/${fmt(d.target)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          allLinesEl.querySelectorAll('[data-dash-perf-line]').forEach(el => {
+            el.addEventListener('click', () => openPerfModal(el.dataset.dashPerfLine));
+          });
+        }
+
+        // Efficiency Dashboard
+        document.querySelectorAll('.eff-period-btn').forEach(btn => {
+          const active = btn.dataset.effPeriod === effPeriod;
+          btn.className = active
+            ? 'eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0c2d57] text-white shadow-sm transition'
+            : 'eff-period-btn px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-slate-600 hover:bg-white transition';
+        });
+        const effPeriodLabel = effPeriod === 'weekly' ? 'Weekly (7 Days)' : effPeriod === 'monthly' ? 'Monthly' : 'Daily';
+        if ($('effDashSubtitle')) {
+          $('effDashSubtitle').textContent = `${effPeriodLabel} · Weighted Average (Total Produced Mins ÷ Total Available Mins) · Standard 70%`;
+        }
+
+        const effAgg = aggregateLinesForPeriod(effPeriod);
+        let totalProducedMins = 0;
+        let totalAvailableMins = 0;
+        effAgg.forEach(d => {
+          totalProducedMins += d.prodMins;
+          totalAvailableMins += d.availMins;
+        });
+        const avgEff = totalAvailableMins > 0 ? Math.min(150, Math.round((totalProducedMins / totalAvailableMins) * 100)) : 0;
+        const sorted = [...effAgg].sort((a, b) => b.eff - a.eff);
+        const topLine = sorted[0];
+        const lowLine = sorted[sorted.length - 1];
+        const onStdCount = effAgg.filter(d => d.eff >= 70).length;
+
+        $('effDashKpis').innerHTML = `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Overall Efficiency</div>
+            <div class="text-2xl font-black tabular-nums ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'}">${avgEff}%</div>
+            <div class="text-[9px] font-bold text-slate-400 mt-0.5 tabular-nums">${fmt(Math.round(totalProducedMins))} / ${fmt(Math.round(totalAvailableMins))} mins</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Meeting 70% Std</div>
+            <div class="text-2xl font-black text-[#0c2d57] tabular-nums">${onStdCount} / ${effAgg.length}</div>
+            <div class="text-[9px] font-bold text-slate-400 mt-0.5">${effPeriodLabel}</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-emerald-700">Highest Line</div>
+            <div class="text-base font-black text-emerald-800 tabular-nums mt-0.5">${topLine ? `${esc(topLine.name)} (${topLine.eff}%)` : '-'}</div>
+            <div class="text-[9px] font-bold text-emerald-600/80 mt-0.5">${topLine ? `MP:${topLine.mp} · SMV:${topLine.smv}` : ''}</div>
+          </div>
+          <div class="rounded-xl bg-amber-50/80 border border-amber-200 p-3 text-center">
+            <div class="text-[10px] font-bold uppercase text-amber-700">Lowest Line</div>
+            <div class="text-base font-black text-amber-800 tabular-nums mt-0.5">${lowLine ? `${esc(lowLine.name)} (${lowLine.eff}%)` : '-'}</div>
+            <div class="text-[9px] font-bold text-amber-600/80 mt-0.5">${lowLine ? `MP:${lowLine.mp} · SMV:${lowLine.smv}` : ''}</div>
+          </div>
+        `;
+
+        const effDashChart = $('effDashChart');
+        if (!sorted.length) {
+          effDashChart.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400 border-b-2 border-slate-200">No efficiency records yet.</div>`;
+        } else {
+          const maxEff = Math.max(100, ...sorted.map(d => d.eff));
+          const stdPct = Math.min(100, Math.round((70 / maxEff) * 100));
+          effDashChart.innerHTML = `
+            <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-4 px-2 border-b-2 border-slate-300">
+              <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${stdPct}%">
+                <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">Target: 70%</span>
+              </div>
+              ${sorted.map(d => {
+                const isLow = d.eff < 70;
+                const hPct = Math.max(4, Math.round((d.eff / maxEff) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center justify-end h-full relative z-20 cursor-pointer group" data-eff-bar="${esc(d.name)}">
+                    <span class="text-[10px] sm:text-[11px] font-black tabular-nums mb-1 ${isLow ? 'text-amber-700' : 'text-emerald-700'}">${d.eff}%</span>
+                    <div class="w-full max-w-[48px] rounded-t-lg shadow-sm transition-all duration-300 ${isLow ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%"></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-start justify-between gap-2 sm:gap-4 px-2 mt-2">
+              ${sorted.map(d => `
+                <div class="flex-1 text-center cursor-pointer" data-eff-bar="${esc(d.name)}">
+                  <div class="text-[10px] font-extrabold text-slate-700 truncate">${esc(d.name)}</div>
+                  <div class="text-[9px] font-semibold text-slate-400 tabular-nums">MP:${d.mp}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          effDashChart.querySelectorAll('[data-eff-bar]').forEach(el => {
+            el.addEventListener('click', () => openPerfModal(el.dataset.effBar));
+          });
+        }
+      }
+
+      // ==================== OPERATOR HUB ====================
+      function renderOperatorHub() {
+        const loginPanel = $('loginPanel');
+        const wsPanel = $('workspacePanel');
+        if (!currentUser) {
+          loginPanel?.classList.remove('hidden');
+          wsPanel?.classList.add('hidden');
+          wsPanel?.classList.remove('flex');
+          return;
+        }
+        loginPanel?.classList.add('hidden');
+        wsPanel?.classList.remove('hidden');
+        wsPanel?.classList.add('flex');
+
+        const isAdmin = currentUser.role === 'admin';
+        $('sessionAvatar').textContent = isAdmin ? 'IE' : 'LL';
+        $('sessionUserName').textContent = currentUser.name;
+        $('sessionRoleBadge').textContent = isAdmin ? 'ADMIN IE' : 'LINE LEADER';
+        $('sessionLineText').textContent = isAdmin
+          ? `Full Access · Date ${formatDateReadable(activeDate)}`
+          : `Assigned: ${currentUser.assignedLine || 'Not assigned yet'} · Date ${formatDateReadable(activeDate)}`;
+        $('btnOpenAccounts')?.classList.toggle('hidden', !isAdmin);
+        $('adminLineBar')?.classList.toggle('hidden', !isAdmin);
+
+        const rec = getActiveRecord();
+        if (isAdmin) {
+          const pills = $('adminLinePills');
+          pills.innerHTML = rec.lines.length
+            ? rec.lines.map(l => `
+                <button type="button" data-select-line="${esc(l.name)}" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${l.name === activeLineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(l.name)}</button>
+              `).join('')
+            : `<span class="text-xs font-semibold text-slate-400">No lines created yet. Line Leaders will create lines on first login.</span>`;
+          pills.querySelectorAll('[data-select-line]').forEach(b => {
+            b.addEventListener('click', () => {
+              activeLineName = b.dataset.selectLine;
+              isEditingLineInfo = false;
+              renderOperatorHub();
+            });
+          });
+        } else if (currentUser.assignedLine) {
+          activeLineName = currentUser.assignedLine;
+        }
+
+        const line = rec.lines.find(l => l.name === activeLineName) || rec.lines[0];
+        if (!line) {
+          $('opLineTitle').textContent = 'NO LINE';
+          $('opLineMeta').textContent = 'Awaiting first-login line setup.';
+          $('opActualCount').textContent = '0';
+          $('opTargetCount').textContent = '/ 0 PCS';
+          return;
+        }
+        activeLineName = line.name;
+
+        const m = calcLineMetrics(line, getActiveHour());
+        const isBehind = m.variance < 0;
+        const pct = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
+
+        $('opLineTitle').textContent = line.name;
+        $('opLineMeta').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · MP: ${line.mp} · SMV: ${line.smv} · WH: ${m.wh} · EFF: ${m.eff}%`;
+        const statusBadge = $('opStatusBadge');
+        statusBadge.textContent = isBehind ? 'Attention' : 'Complete';
+        statusBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold uppercase ${isBehind ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}`;
+
+        $('opActualCount').textContent = fmt(m.actual);
+        $('opTargetCount').textContent = `/ ${fmt(m.presentTarget)} PCS (HR ${m.hr})`;
+        const bar = $('opProgressBar');
+        bar.style.width = `${pct}%`;
+        bar.className = `h-full rounded-full transition-all duration-300 ${isBehind ? 'bg-rose-500' : 'bg-emerald-500'}`;
+        $('opGapText').textContent = `Gap (HR ${m.hr}): ${fmt(Math.max(0, m.presentTarget - m.actual))} PCS`;
+        $('opAchievedPct').textContent = `${pct}% OF PRESENT TARGET`;
+
+        $('opTargetPerHour').textContent = fmt(m.perHour);
+        $('opPresentLabel').textContent = `Target (HR ${m.hr})`;
+        $('opPresentTarget').textContent = fmt(m.presentTarget);
+        const varBox = $('opVarianceBox');
+        varBox.className = `rounded-xl border p-2.5 text-center ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'}`;
+        $('opVarianceVal').textContent = isBehind ? fmt(m.variance) : `+${fmt(m.variance)}`;
+
+        $('editBuyer').value = line.buyer;
+        $('editStyle').value = line.style;
+        $('editLeader').value = line.leader;
+        $('editMp').value = line.mp;
+        $('editSmv').value = line.smv;
+        $('editTarget').value = line.target;
+        $('editWh').value = line.wh;
+
+        const fields = ['editBuyer', 'editStyle', 'editLeader', 'editMp', 'editSmv', 'editTarget', 'editWh'];
+        fields.forEach(id => {
+          const inp = $(id);
+          if (!inp) return;
+          inp.disabled = !isEditingLineInfo;
+          inp.classList.toggle('bg-slate-100/80', !isEditingLineInfo);
+          inp.classList.toggle('text-slate-500', !isEditingLineInfo);
+          inp.classList.toggle('bg-white', isEditingLineInfo);
+          inp.classList.toggle('text-slate-800', isEditingLineInfo);
+        });
+        const toggleBtn = $('btnToggleEditLineInfo');
+        if (toggleBtn) {
+          toggleBtn.textContent = isEditingLineInfo ? 'Cancel' : 'Edit Info';
+          toggleBtn.className = isEditingLineInfo
+            ? 'px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-extrabold uppercase'
+            : 'px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold uppercase';
+        }
+        $('btnSaveLineInfo')?.classList.toggle('hidden', !isEditingLineInfo);
+
+        const logEl = $('opActivityLog');
+        const lineLogs = (rec.logs || []).filter(x => x.line === line.name).slice(0, 12);
+        logEl.innerHTML = lineLogs.length === 0
+          ? `<div class="text-xs text-slate-400 italic text-center py-6">No updates recorded for ${esc(line.name)} yet.</div>`
+          : lineLogs.map(x => `
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <span class="font-extrabold ${x.change.startsWith('-') ? 'text-rose-600' : 'text-emerald-700'}">${esc(x.change)}</span>
+                <span class="font-bold text-slate-700 tabular-nums">Total: ${fmt(x.total)}</span>
+                <span class="text-[10px] font-semibold text-slate-400 tabular-nums">${esc(x.time)}</span>
+              </div>
+            `).join('');
+      }
+
+      // ==================== ACCOUNTS MODAL (WITH ADMIN SWAP/REASSIGN) ====================
+      function renderAccountsModalList() {
+        const el = $('accountsList');
+        if (!el) return;
+        const rec = getActiveRecord();
+        const lineNames = rec.lines.map(l => l.name);
+
+        el.innerHTML = accounts.map(a => {
+          const isProtected = a.username.toLowerCase() === 'admin.ie' || a.username === 'admin' || (currentUser && a.username === currentUser.username);
+          const isLineLeader = a.role === 'operator';
+          const lineOptions = [
+            `<option value="" ${!a.assignedLine ? 'selected' : ''}>-- Unassigned --</option>`,
+            ...lineNames.map(ln => `<option value="${esc(ln)}" ${a.assignedLine === ln ? 'selected' : ''}>${esc(ln)}</option>`)
+          ].join('');
+
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-800">${esc(a.name)} <span class="text-slate-400">(${esc(a.username)})</span></div>
+                <div class="text-[10px] font-bold text-slate-500 uppercase">
+                  ${isLineLeader ? 'Line Leader' : 'Admin IE'} &middot; PIN: <span class="font-mono text-slate-700">${esc(a.pin)}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isLineLeader ? `
+                  <select data-assign-user="${esc(a.username)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold text-[#0c2d57] focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" title="Swap or Reassign Line">
+                    ${lineOptions}
+                  </select>
+                ` : `<span class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">ALL LINES</span>`}
+                ${!isProtected ? `<button type="button" data-del-acc="${esc(a.username)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[10px] uppercase">Del</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-assign-user]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const targetUsername = sel.dataset.assignUser;
+            const newLine = sel.value || null;
+            const acc = accounts.find(x => x.username === targetUsername);
+            if (!acc) return;
+
+            const oldLine = acc.assignedLine || null;
+            if (oldLine === newLine) return;
+
+            let swappedWith = null;
+            if (newLine) {
+              const other = accounts.find(x => x.role === 'operator' && x.username !== acc.username && x.assignedLine === newLine);
+              if (other) {
+                other.assignedLine = oldLine;
+                swappedWith = other;
+              }
+            }
+            acc.assignedLine = newLine;
+
+            const activeLines = getActiveRecord().lines;
+            if (newLine) {
+              const lnObj = activeLines.find(l => l.name === newLine);
+              if (lnObj) lnObj.leader = acc.name;
+            }
+            if (swappedWith && oldLine) {
+              const oldLnObj = activeLines.find(l => l.name === oldLine);
+              if (oldLnObj) oldLnObj.leader = swappedWith.name;
+            }
+
+            if (currentUser && currentUser.username === acc.username && acc.assignedLine) {
+              activeLineName = acc.assignedLine;
+            }
+
+            persistState();
+            renderAccountsModalList();
+            renderAll();
+            if (swappedWith) {
+              showToast(`Swapped: ${acc.name} (${newLine}) ↔ ${swappedWith.name} (${oldLine || 'Unassigned'})`);
+            } else {
+              showToast(`${acc.name} assigned to ${newLine || 'Unassigned'}`);
+            }
+          });
+        });
+
+        el.querySelectorAll('[data-del-acc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const uname = btn.dataset.delAcc;
+            accounts = accounts.filter(a => a.username !== uname);
+            persistState();
+            renderAccountsModalList();
+            showToast(`Account ${uname} deleted.`);
+          });
+        });
+      }
+
+      // ==================== FIRST-LOGIN SETUP MODAL ====================
+      function openFirstLoginSetupModal() {
+        if ($('setupLineInput')) $('setupLineInput').value = '';
+        if ($('setupBuyer')) $('setupBuyer').value = '';
+        if ($('setupStyle')) $('setupStyle').value = '';
+        if ($('setupMp')) $('setupMp').value = 25;
+        if ($('setupSmv')) $('setupSmv').value = 12;
+        if ($('setupTarget')) $('setupTarget').value = 400;
+        if ($('setupWh')) $('setupWh').value = 8;
+        const m = $('firstLoginSetupModal');
+        m?.classList.remove('hidden');
+        m?.classList.add('flex');
+      }
+
+      function closeFirstLoginSetupModal() {
+        const m = $('firstLoginSetupModal');
+        m?.classList.add('hidden');
+        m?.classList.remove('flex');
+      }
+
+      // ==================== PERFORMANCE MODAL ====================
+      function openPerfModal(lineName = null) {
+        currentPerfModalLine = lineName;
+        const modal = $('perfModal');
+        if (!modal) return;
+        const rec = getActiveRecord();
+        const activeHr = getActiveHour();
+
+        document.querySelectorAll('.pm-period-btn').forEach(btn => {
+          const active = btn.dataset.pmPeriod === chartPeriod;
+          btn.className = active
+            ? 'pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white shadow-sm transition'
+            : 'pm-period-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition';
+        });
+
+        const periodLabel = chartPeriod === 'weekly' ? 'Weekly (7 Days)' : chartPeriod === 'monthly' ? 'Monthly' : 'Daily';
+        const pillsEl = $('perfModalPills');
+        pillsEl.innerHTML = [
+          `<button type="button" data-pm-line="" class="pm-pill px-3 py-1 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${!lineName ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">All Lines</button>`,
+          ...rec.lines.map(l => `<button type="button" data-pm-line="${esc(l.name)}" class="pm-pill px-3 py-1 rounded-full text-xs font-extrabold whitespace-nowrap shrink-0 transition ${lineName === l.name ? 'bg-[#0c2d57] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${esc(l.name)}</button>`)
+        ].join('');
+        pillsEl.querySelectorAll('.pm-pill').forEach(b => {
+          b.addEventListener('click', () => openPerfModal(b.dataset.pmLine || null));
+        });
+
+        const kpisEl = $('perfModalKpis');
+        const chartEl = $('perfModalChart');
+
+        if (!lineName) {
+          const data = aggregateLinesForPeriod(chartPeriod);
+          const totalPlan = data.reduce((s, d) => s + d.target, 0);
+          const totalAct = data.reduce((s, d) => s + d.actual, 0);
+          const totalProd = data.reduce((s, d) => s + d.prodMins, 0);
+          const totalAvail = data.reduce((s, d) => s + d.availMins, 0);
+          const avgEff = totalAvail > 0 ? Math.min(150, Math.round((totalProd / totalAvail) * 100)) : 0;
+          const ach = totalPlan > 0 ? Math.round((totalAct / totalPlan) * 100) : 0;
+
+          $('perfModalSub').textContent = `Karangjati Overview · ${periodLabel}`;
+          $('perfModalTitle').textContent = 'All Lines Performance';
+          $('perfChartCaption').textContent = `Actual vs ${periodLabel} Target (Date: ${formatDateReadable(activeDate)})`;
+
+          kpisEl.innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Target</div><div class="text-lg font-black text-slate-800 tabular-nums">${fmt(totalPlan)}</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Total Actual</div><div class="text-lg font-black text-[#0c2d57] tabular-nums">${fmt(totalAct)}</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Achievement</div><div class="text-lg font-black text-emerald-700 tabular-nums">${ach}%</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Avg Efficiency</div><div class="text-lg font-black ${avgEff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${avgEff}%</div></div>
+          `;
+
+          if (!data.length) {
+            chartEl.innerHTML = `<div class="h-56 flex items-center justify-center text-xs font-bold text-slate-400">No line data available.</div>`;
+          } else {
+            const maxVal = Math.max(...data.map(d => Math.max(d.actual, d.target)), 100);
+            chartEl.innerHTML = `
+              <div class="h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+                ${data.map(d => {
+                  const hPct = Math.max(4, Math.round((d.actual / maxVal) * 100));
+                  return `
+                    <div class="flex-1 flex flex-col items-center justify-end h-full cursor-pointer group" data-pm-bar="${esc(d.name)}">
+                      <span class="text-[10px] font-black tabular-nums mb-1 ${d.isBehind ? 'text-rose-600' : 'text-emerald-700'}">${fmt(d.actual)}</span>
+                      <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${d.isBehind ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'} group-hover:brightness-110" style="height:${hPct}%;"></div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
+                ${data.map(d => `<div class="flex-1 text-center text-[10px] font-extrabold text-slate-600 truncate cursor-pointer" data-pm-bar="${esc(d.name)}">${esc(d.name)}</div>`).join('')}
+              </div>
+            `;
+            chartEl.querySelectorAll('[data-pm-bar]').forEach(el => {
+              el.addEventListener('click', () => openPerfModal(el.dataset.pmBar));
+            });
+          }
+        } else {
+          const line = rec.lines.find(l => l.name === lineName) || rec.lines[0];
+          if (!line) return;
+          const m = calcLineMetrics(line, activeHr);
+          const isBehind = m.variance < 0;
+
+          $('perfModalSub').textContent = `${line.buyer} · ${line.style} · LL: ${line.leader} · ${formatDateReadable(activeDate)}`;
+          $('perfModalTitle').textContent = `${line.name} — Hourly Performance`;
+          $('perfChartCaption').textContent = `Output per Hour vs Target/Hr (${fmt(m.perHour)} PCS/hr)`;
+
+          kpisEl.innerHTML = `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Actual / Target</div><div class="text-base sm:text-lg font-black text-slate-800 tabular-nums">${fmt(m.actual)} / ${fmt(m.presentTarget)}</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Target / Hr</div><div class="text-base sm:text-lg font-black text-[#0c2d57] tabular-nums">${fmt(m.perHour)}</div></div>
+            <div class="rounded-xl ${isBehind ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700'} border p-2.5 text-center"><div class="text-[10px] font-bold uppercase opacity-75">Variance</div><div class="text-base sm:text-lg font-black tabular-nums">${isBehind ? fmt(m.variance) : '+' + fmt(m.variance)}</div></div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-center"><div class="text-[10px] font-bold uppercase text-slate-400">Efficiency</div><div class="text-base sm:text-lg font-black ${m.eff < 70 ? 'text-amber-600' : 'text-emerald-700'} tabular-nums">${m.eff}%</div></div>
+          `;
+
+          const maxVal = Math.max(m.exactPerHour * 1.25, ...m.slots, 10);
+          const targetLinePct = Math.min(100, Math.round((m.exactPerHour / maxVal) * 100));
+          chartEl.innerHTML = `
+            <div class="relative h-56 flex items-end justify-between gap-2 sm:gap-3 px-2 border-b-2 border-slate-300">
+              <div class="absolute left-0 right-0 border-t-2 border-dashed border-amber-500/80 z-10 pointer-events-none" style="bottom:${targetLinePct}%">
+                <span class="absolute -top-5 right-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold tabular-nums">Target: ${fmt(m.perHour)}</span>
+              </div>
+              ${m.slots.map((val, idx) => {
+                const hr = idx + 1;
+                const isFuture = hr > activeHr;
+                const isBehindHr = val < m.exactPerHour;
+                const hPct = isFuture ? 0 : Math.max(4, Math.round((val / maxVal) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center justify-end h-full relative z-20">
+                    <span class="text-[10px] font-black tabular-nums mb-1 ${isFuture ? 'text-slate-300' : isBehindHr ? 'text-rose-600' : 'text-emerald-700'}">${isFuture ? '-' : fmt(val)}</span>
+                    <div class="w-full max-w-[44px] rounded-t-lg shadow-sm transition-all ${isFuture ? 'bg-slate-200 opacity-40' : isBehindHr ? 'bg-gradient-to-t from-rose-600 to-rose-400' : 'bg-gradient-to-t from-emerald-600 to-emerald-400'}" style="height:${hPct}%;"></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-center justify-between gap-2 sm:gap-3 px-2 mt-2">
+              ${m.slots.map((_, idx) => {
+                const hr = idx + 1;
+                return `<div class="flex-1 text-center"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${hr === activeHr ? 'bg-[#0c2d57] text-white' : 'text-slate-500'}">HR ${hr}</span></div>`;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closePerfModal() {
+        const modal = $('perfModal');
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      }
+
+      function renderAll() {
+        renderDashboard();
+        renderOperatorHub();
+      }
+
+      // ==================== EVENT BINDINGS ====================
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      $('activeDatePicker')?.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        activeDate = e.target.value;
+        isEditingLineInfo = false;
+        renderAll();
+        showToast(`Showing date: ${formatDateReadable(activeDate)}`);
+      });
+
+      $('btnJumpToday')?.addEventListener('click', () => {
+        activeDate = getTodayKey();
+        renderAll();
+        showToast('Jumped to Today');
+      });
+
+      $('simHourSelect')?.addEventListener('change', (e) => {
+        simulatedHour = e.target.value;
+        renderAll();
+        showToast(simulatedHour === 'auto' ? 'Switched to Live Clock' : `Simulating HR ${simulatedHour}`);
+      });
+
+      // Cloud Sync Config Modal
+      $('btnSyncConfig')?.addEventListener('click', () => {
+        if ($('syncEnabledToggle')) $('syncEnabledToggle').checked = syncPref.enabled;
+        if ($('firebaseConfigInput')) $('firebaseConfigInput').value = syncPref.configJson || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+        if ($('syncModalError')) $('syncModalError').textContent = '';
+        $('syncConfigModal')?.classList.remove('hidden');
+        $('syncConfigModal')?.classList.add('flex');
+      });
+      $('btnCloseSyncModal')?.addEventListener('click', () => {
+        $('syncConfigModal')?.classList.add('hidden');
+        $('syncConfigModal')?.classList.remove('flex');
+      });
+      $('btnSaveSyncConfig')?.addEventListener('click', async () => {
+        const enabled = Boolean($('syncEnabledToggle')?.checked);
+        const configJson = ($('firebaseConfigInput')?.value || '').trim();
+        const errEl = $('syncModalError');
+        if (enabled && configJson) {
+          try {
+            JSON.parse(configJson);
+          } catch (_) {
+            if (errEl) errEl.textContent = 'Invalid JSON format.';
+            return;
+          }
+        }
+        if (errEl) errEl.textContent = '';
+        syncPref = { enabled, configJson };
+        try {
+          localStorage.setItem(SYNC_PREF_KEY, JSON.stringify(syncPref));
+        } catch (_) {}
+        $('syncConfigModal')?.classList.add('hidden');
+        $('syncConfigModal')?.classList.remove('flex');
+        await initFirestoreSync();
+        showToast(enabled ? 'Cloud sync settings applied.' : 'Switched to local release storage.');
+      });
+
+      // Export menu
+      $('btnDashExport')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        $('exportMenu')?.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.export-period-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          exportPeriod = btn.dataset.exportPeriod;
+          document.querySelectorAll('.export-period-btn').forEach(b => {
+            const active = b.dataset.exportPeriod === exportPeriod;
+            b.className = active
+              ? 'export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase bg-[#0c2d57] text-white transition'
+              : 'export-period-btn py-1 rounded-lg text-[10px] font-extrabold uppercase text-slate-600 hover:bg-white transition';
+          });
+        });
+      });
+      $('btnExportPdf')?.addEventListener('click', () => {
+        $('exportMenu')?.classList.add('hidden');
+        exportPdfReport();
+      });
+      $('btnExportXlsChart')?.addEventListener('click', () => {
+        $('exportMenu')?.classList.add('hidden');
+        exportExcelWithChart();
+      });
+      $('btnExportCsv')?.addEventListener('click', () => {
+        $('exportMenu')?.classList.add('hidden');
+        exportCsvReport();
+      });
+      document.addEventListener('click', (e) => {
+        const menu = $('exportMenu');
+        const btn = $('btnDashExport');
+        if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.add('hidden');
+      });
+
+      $('btnOpenAllLinesPerf')?.addEventListener('click', () => openPerfModal(null));
+      $('btnClosePerfModal')?.addEventListener('click', closePerfModal);
+      $('perfModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'perfModal') closePerfModal();
+      });
+
+      document.querySelectorAll('.dash-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chartPeriod = btn.dataset.dashPeriod;
+          renderDashboard();
+        });
+      });
+
+      document.querySelectorAll('.eff-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          effPeriod = btn.dataset.effPeriod;
+          renderDashboard();
+        });
+      });
+
+      document.querySelectorAll('.pm-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chartPeriod = btn.dataset.pmPeriod;
+          renderDashboard();
+          openPerfModal(currentPerfModalLine);
+        });
+      });
+
+      document.querySelectorAll('.pin-key').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = $('loginPin');
+          if (input && input.value.length < 6) input.value += btn.dataset.key;
+        });
+      });
+      $('btnPinClear')?.addEventListener('click', () => {
+        if ($('loginPin')) $('loginPin').value = '';
+      });
+
+      $('loginForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = ($('loginUsername')?.value || '').trim().toLowerCase();
+        const p = ($('loginPin')?.value || '').trim();
+        const acc = accounts.find(a => a.username.toLowerCase() === u && a.pin === p);
+        if (!acc) {
+          if ($('loginError')) $('loginError').textContent = 'Invalid username or PIN.';
+          return;
+        }
+        if ($('loginError')) $('loginError').textContent = '';
+        currentUser = acc;
+        if (acc.assignedLine) activeLineName = acc.assignedLine;
+        if ($('loginPin')) $('loginPin').value = '';
+        renderAll();
+        if (acc.role === 'operator' && !acc.assignedLine) {
+          openFirstLoginSetupModal();
+        } else {
+          showToast(`Welcome, ${acc.name}`);
+        }
+      });
+
+      $('btnLogout')?.addEventListener('click', () => {
+        currentUser = null;
+        isEditingLineInfo = false;
+        closeFirstLoginSetupModal();
+        renderAll();
+        showToast('Logged out.');
+      });
+
+      document.querySelectorAll('.op-delta-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.dataset.delta);
+          const rec = getActiveRecord();
+          const line = rec.lines.find(l => l.name === activeLineName);
+          if (!line) return;
+          line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, line.wh);
+          const activeIdx = Math.min(line.hourlyActuals.length - 1, Math.max(0, Math.floor(getActiveHour()) - 1));
+          const prevVal = line.hourlyActuals[activeIdx];
+          const nextVal = Math.max(0, prevVal + delta);
+          const diff = nextVal - prevVal;
+          line.hourlyActuals[activeIdx] = nextVal;
+          rec.logs.unshift({
+            line: line.name,
+            change: diff >= 0 ? `+${diff} (HR ${activeIdx + 1})` : `${diff} (HR ${activeIdx + 1})`,
+            total: calcLineMetrics(line, getActiveHour()).actual,
+            time: new Date().toTimeString().slice(0, 8)
+          });
+          persistState();
+          renderAll();
+          const cnt = $('opActualCount');
+          if (cnt) {
+            cnt.classList.remove('counter-bump');
+            void cnt.offsetWidth;
+            cnt.classList.add('counter-bump');
+          }
+        });
+      });
+
+      $('btnToggleEditLineInfo')?.addEventListener('click', () => {
+        isEditingLineInfo = !isEditingLineInfo;
+        renderOperatorHub();
+      });
+
+      $('lineInfoForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isEditingLineInfo) return;
+        const rec = getActiveRecord();
+        const line = rec.lines.find(l => l.name === activeLineName);
+        if (!line) return;
+        line.buyer = ($('editBuyer')?.value || '').trim().toUpperCase() || line.buyer;
+        line.style = ($('editStyle')?.value || '').trim().toUpperCase() || line.style;
+        line.leader = ($('editLeader')?.value || '').trim() || line.leader;
+        line.mp = Math.max(1, parseInt($('editMp')?.value, 10) || line.mp);
+        line.smv = Math.max(0.1, parseDecimal($('editSmv')?.value, line.smv));
+        line.target = Math.max(1, parseInt($('editTarget')?.value, 10) || line.target);
+        line.wh = Math.min(12, Math.max(0.5, parseDecimal($('editWh')?.value, line.wh)));
+        line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, line.wh);
+        isEditingLineInfo = false;
+        rec.logs.unshift({
+          line: line.name,
+          change: `INFO UPDATED (${line.wh}h)`,
+          total: getLineFullDayActual(line),
+          time: new Date().toTimeString().slice(0, 8)
+        });
+        persistState();
+        renderAll();
+        showToast(`${line.name} information saved.`);
+      });
+
+      // Two-step Reset Confirmation
+      $('btnResetLine')?.addEventListener('click', () => {
+        const line = getActiveRecord().lines.find(l => l.name === activeLineName);
+        if (!line) return;
+        if ($('resetConfirmText')) {
+          $('resetConfirmText').textContent = `Reset output for ${line.name} on ${formatDateReadable(activeDate)} to 0 PCS?`;
+        }
+        $('resetConfirmModal')?.classList.remove('hidden');
+        $('resetConfirmModal')?.classList.add('flex');
+      });
+      $('btnCancelReset')?.addEventListener('click', () => {
+        $('resetConfirmModal')?.classList.add('hidden');
+        $('resetConfirmModal')?.classList.remove('flex');
+      });
+      $('btnConfirmReset')?.addEventListener('click', () => {
+        const rec = getActiveRecord();
+        const line = rec.lines.find(l => l.name === activeLineName);
+        if (line) {
+          line.hourlyActuals = normalizeHourlyArray([], line.wh);
+          rec.logs.unshift({
+            line: line.name,
+            change: 'RESET TO 0',
+            total: 0,
+            time: new Date().toTimeString().slice(0, 8)
+          });
+          persistState();
+          renderAll();
+          showToast(`${line.name} output reset to 0.`);
+        }
+        $('resetConfirmModal')?.classList.add('hidden');
+        $('resetConfirmModal')?.classList.remove('flex');
+      });
+
+      // Accounts Modal
+      $('btnOpenAccounts')?.addEventListener('click', () => {
+        renderAccountsModalList();
+        $('accountsModal')?.classList.remove('hidden');
+        $('accountsModal')?.classList.add('flex');
+      });
+      $('btnCloseAccountsModal')?.addEventListener('click', () => {
+        $('accountsModal')?.classList.add('hidden');
+        $('accountsModal')?.classList.remove('flex');
+      });
+      $('createAccountForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = ($('newAccUser')?.value || '').trim().toLowerCase();
+        const pin = ($('newAccPin')?.value || '').trim();
+        const name = ($('newAccName')?.value || '').trim();
+        const role = $('newAccRole')?.value || 'operator';
+        const errEl = $('accFormError');
+
+        if (!username || !pin || !name) {
+          if (errEl) errEl.textContent = 'Username, PIN, and Name are required.';
+          return;
+        }
+        if (accounts.some(a => a.username.toLowerCase() === username)) {
+          if (errEl) errEl.textContent = `Username "${username}" already exists.`;
+          return;
+        }
+        if (errEl) errEl.textContent = '';
+
+        accounts.push({ username, pin, name, role, assignedLine: null });
+        persistState();
+        e.target.reset();
+        renderAccountsModalList();
+        showToast(`Account ${username} (${role === 'admin' ? 'Admin IE' : 'Line Leader'}) created.`);
+      });
+
+      // First-Login Setup Modal
+      $('firstLoginSetupForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        const rawLine = ($('setupLineInput')?.value || '').trim().toUpperCase();
+        if (!rawLine) return;
+        const rec = getActiveRecord();
+        let line = rec.lines.find(l => l.name.toUpperCase() === rawLine);
+        const isNewLine = !line;
+
+        const buyer = ($('setupBuyer')?.value || '').trim().toUpperCase() || 'BUYER';
+        const style = ($('setupStyle')?.value || '').trim().toUpperCase() || 'STYLE';
+        const mp = Math.max(1, parseInt($('setupMp')?.value, 10) || 25);
+        const smv = Math.max(0.1, parseDecimal($('setupSmv')?.value, 12));
+        const target = Math.max(1, parseInt($('setupTarget')?.value, 10) || 400);
+        const wh = Math.min(12, Math.max(0.5, parseDecimal($('setupWh')?.value, 8)));
+
+        if (isNewLine) {
+          line = {
+            name: rawLine,
+            buyer,
+            style,
+            leader: currentUser.name,
+            mp,
+            smv,
+            target,
+            wh,
+            hourlyActuals: normalizeHourlyArray([], wh)
+          };
+          rec.lines.push(line);
+        } else {
+          line.buyer = buyer;
+          line.style = style;
+          line.leader = currentUser.name;
+          line.mp = mp;
+          line.smv = smv;
+          line.target = target;
+          line.wh = wh;
+          line.hourlyActuals = normalizeHourlyArray(line.hourlyActuals, wh);
+        }
+
+        currentUser.assignedLine = line.name;
+        const accInList = accounts.find(a => a.username.toLowerCase() === currentUser.username.toLowerCase());
+        if (accInList) accInList.assignedLine = line.name;
+
+        activeLineName = line.name;
+        rec.logs.unshift({
+          line: line.name,
+          change: `FIRST LOGIN SETUP (${currentUser.name})`,
+          total: getLineFullDayActual(line),
+          time: new Date().toTimeString().slice(0, 8)
+        });
+        persistState();
+        closeFirstLoginSetupModal();
+        renderAll();
+        showToast(isNewLine ? `${line.name} created for ${currentUser.name}.` : `${line.name} configured for ${currentUser.name}.`);
+      });
+
+      // ==================== BOOT ====================
+      loadLocalRelease();
+      updateClock();
+      setInterval(updateClock, 1000);
+      setMode('dashboard');
+      if (syncPref.enabled) {
+        initFirestoreSync();
+      }
+    })();
+  </script>
+</body>
+</html>
