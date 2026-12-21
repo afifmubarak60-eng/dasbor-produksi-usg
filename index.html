@@ -358,7 +358,8 @@
               <button type="button" data-delta="20" class="op-delta-btn py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-black text-sm shadow-sm">+20</button>
               <button type="button" data-delta="25" class="op-delta-btn py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-sm">+25</button>
               <button type="button" data-delta="30" class="op-delta-btn py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-sm shadow-sm">+30</button>
-              <button id="btnResetLine" type="button" class="col-span-3 sm:col-span-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs uppercase">Reset Output</button>
+              <button id="btnResetLine" type="button" class="col-span-3 sm:col-span-2 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs uppercase">Reset Output</button>
+              <button id="btnDeleteLine" type="button" class="hidden col-span-3 sm:col-span-2 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs uppercase shadow-sm">Delete Line</button>
             </div>
           </div>
 
@@ -456,72 +457,17 @@
     </div>
   </div>
 
-  <!-- ==================== FIRST-LOGIN LINE SETUP MODAL ==================== -->
-  <div id="firstLoginSetupModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl flex flex-col gap-4">
-      <div class="text-center">
-        <div class="mx-auto w-12 h-12 rounded-full bg-sky-100 text-[#0c2d57] flex items-center justify-center font-black text-lg mb-2">LL</div>
-        <h3 class="text-lg font-black text-[#0c2d57]">First-Login Line Setup</h3>
-        <p class="text-xs font-semibold text-slate-500 mt-1">Enter your assigned line (auto-created if new) and initial production details.</p>
+  <!-- ==================== DELETE LINE CONFIRMATION MODAL (2-STEP) ==================== -->
+  <div id="deleteLineModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
+    <div class="modal-panel bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl flex flex-col gap-4 text-center">
+      <div class="mx-auto w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xl">&times;</div>
+      <div>
+        <h3 class="text-lg font-black text-slate-800">Confirm Delete Line</h3>
+        <p id="deleteLineText" class="text-xs font-semibold text-slate-500 mt-1">This line and its output on the active date will be permanently removed.</p>
       </div>
-      <form id="firstLoginSetupForm" class="grid grid-cols-2 gap-2.5 text-xs">
-        <label class="col-span-2 flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Line Name (e.g. LINE 1 or LINE 9)</span>
-          <input id="setupLineInput" type="text" placeholder="e.g. LINE 1" class="px-3 py-2 rounded-xl border border-slate-300 font-extrabold text-[#0c2d57] uppercase bg-white focus:outline-none focus:ring-2 focus:ring-[#0c2d57]" required />
-        </label>
-        <label class="col-span-2 flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Buyer</span>
-          <input id="setupBuyer" type="text" placeholder="e.g. H&amp;M" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="col-span-2 flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Style</span>
-          <input id="setupStyle" type="text" placeholder="e.g. PO-1042" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">MP (Operators)</span>
-          <input id="setupMp" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">SMV</span>
-          <input id="setupSmv" type="text" inputmode="decimal" placeholder="e.g. 14.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Daily Target</span>
-          <input id="setupTarget" type="number" min="1" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <label class="flex flex-col gap-1">
-          <span class="text-[10px] font-bold uppercase text-slate-400">Work Hours (e.g. 8,5)</span>
-          <input id="setupWh" type="text" inputmode="decimal" placeholder="e.g. 8.5" class="px-3 py-2 rounded-xl border border-slate-300 font-bold" required />
-        </label>
-        <button type="submit" class="col-span-2 mt-1 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Save &amp; Start Input</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== CLOUD SYNC CONFIG MODAL ==================== -->
-  <div id="syncConfigModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4">
-    <div class="modal-panel bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl flex flex-col gap-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-black text-[#0c2d57]">Cloud Sync Configuration</h3>
-          <p class="text-[11px] font-semibold text-slate-500">Optional Firebase Firestore real-time sync. Defaults to clean local release storage.</p>
-        </div>
-        <button id="btnCloseSyncModal" type="button" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">Close</button>
-      </div>
-      <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
-        <div>
-          <div class="text-xs font-extrabold text-slate-800">Enable Real-Time Cloud Sync</div>
-          <div class="text-[10px] font-semibold text-slate-500">Uses Firestore path: <code class="font-mono">usg_sewing_control/release_v1</code></div>
-        </div>
-        <input id="syncEnabledToggle" type="checkbox" class="w-5 h-5 accent-[#0c2d57] cursor-pointer" />
-      </div>
-      <label class="flex flex-col gap-1 text-xs">
-        <span class="text-[10px] font-bold uppercase text-slate-400">Firebase Config JSON</span>
-        <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey":"...","projectId":"...","appId":"..."}' class="px-3 py-2 rounded-xl border border-slate-300 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-[#0c2d57]"></textarea>
-      </label>
-      <div id="syncModalError" class="text-xs font-bold text-rose-600 min-h-[16px]"></div>
-      <div class="flex items-center justify-end gap-2">
-        <button id="btnSaveSyncConfig" type="button" class="px-4 py-2.5 rounded-xl bg-[#0c2d57] hover:bg-sky-900 text-white text-xs font-extrabold uppercase transition">Apply Settings</button>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnCancelDeleteLine" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold uppercase transition">Cancel</button>
+        <button id="btnConfirmDeleteLine" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase transition">Delete</button>
       </div>
     </div>
   </div>
@@ -542,12 +488,12 @@
       const RELEASE_STORAGE_KEY = 'pt_usg_karangjati_release_v1';
       const SYNC_PREF_KEY = 'pt_usg_karangjati_release_v1_sync';
       const DEFAULT_FIREBASE_CONFIG = {
-        apiKey: "AIzaSyDFCNkjEAHMchg9dmcq3egemCIfDSpEb44",
-        authDomain: "dasbor-sewing-usg.firebaseapp.com",
-        projectId: "dasbor-sewing-usg",
-        storageBucket: "dasbor-sewing-usg.firebasestorage.app",
-        messagingSenderId: "843542330438",
-        appId: "1:843542330438:web:f488cbe54b7a6c00f81e47"
+        apiKey: 'AIzaSyDFCNkjEAHMchg9dmcq3egemCIfDSpEb44',
+        authDomain: 'dasbor-sewing-usg.firebaseapp.com',
+        projectId: 'dasbor-sewing-usg',
+        storageBucket: 'dasbor-sewing-usg.firebasestorage.app',
+        messagingSenderId: '843542330438',
+        appId: '1:843542330438:web:e2f36c9983f4ae87f81e47'
       };
       const FIRESTORE_COLLECTION = 'usg_sewing_control';
       const FIRESTORE_DOC_ID = 'release_v1';
@@ -1641,11 +1587,11 @@
           $('opLineMeta').textContent = 'Awaiting first-login line setup.';
           $('opActualCount').textContent = '0';
           $('opTargetCount').textContent = '/ 0 PCS';
+          $('btnDeleteLine')?.classList.add('hidden');
           return;
         }
         activeLineName = line.name;
-
-        const m = calcLineMetrics(line, getActiveHour());
+        $('btnDeleteLine')?.classList.toggle('hidden', !isAdmin);
         const isBehind = m.variance < 0;
         const pct = m.presentTarget > 0 ? Math.min(100, Math.round((m.actual / m.presentTarget) * 100)) : 0;
 
@@ -2189,11 +2135,47 @@
         $('resetConfirmModal')?.classList.remove('flex');
       });
 
-      // Accounts Modal
-      $('btnOpenAccounts')?.addEventListener('click', () => {
-        renderAccountsModalList();
-        $('accountsModal')?.classList.remove('hidden');
-        $('accountsModal')?.classList.add('flex');
+      // Two-step Delete Line Confirmation (Admin Only)
+      $('btnDeleteLine')?.addEventListener('click', () => {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        const line = getActiveRecord().lines.find(l => l.name === activeLineName);
+        if (!line) return;
+        if ($('deleteLineText')) {
+          $('deleteLineText').textContent = `Delete ${line.name} on ${formatDateReadable(activeDate)}? Assigned Line Leaders will become Unassigned.`;
+        }
+        $('deleteLineModal')?.classList.remove('hidden');
+        $('deleteLineModal')?.classList.add('flex');
+      });
+      $('btnCancelDeleteLine')?.addEventListener('click', () => {
+        $('deleteLineModal')?.classList.add('hidden');
+        $('deleteLineModal')?.classList.remove('flex');
+      });
+      $('btnConfirmDeleteLine')?.addEventListener('click', () => {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        const rec = getActiveRecord();
+        const targetName = activeLineName;
+        const idx = rec.lines.findIndex(l => l.name === targetName);
+        if (idx !== -1) {
+          rec.lines.splice(idx, 1);
+          accounts.forEach(a => {
+            if (a.role === 'operator' && a.assignedLine === targetName) {
+              a.assignedLine = null;
+            }
+          });
+          rec.logs.unshift({
+            line: targetName,
+            change: `LINE DELETED (${currentUser.name})`,
+            total: 0,
+            time: new Date().toTimeString().slice(0, 8)
+          });
+          activeLineName = rec.lines[0]?.name || '';
+          isEditingLineInfo = false;
+          persistState();
+          renderAll();
+          showToast(`${targetName} deleted.`);
+        }
+        $('deleteLineModal')?.classList.add('hidden');
+        $('deleteLineModal')?.classList.remove('flex');
       });
       $('btnCloseAccountsModal')?.addEventListener('click', () => {
         $('accountsModal')?.classList.add('hidden');
